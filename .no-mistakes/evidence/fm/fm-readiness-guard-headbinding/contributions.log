@@ -1,0 +1,212 @@
+ok - a declared settlement defers quietly while another command holds the task
+ok - a task settled by its first PR gets no closed event for its second closed PR
+ok - a declared release waits while the home is away and applies on the next attended poll
+ok - a declared release waits while another process holds the away-record lock
+ok - linking a follow-up PR keeps the declared policy valid
+ok - a closed PR of a task without a captain hold raises no event
+ok - a hold linked after the closure gets its own closed event once
+ok - retained delivery keeps its PR policy and interrupted settlement replays once
+ok - errored evidence, a different PR, and a changed question cannot settle a hold
+ok - forge events settle only declared questions and preserve unfinished work
+ok - disabled, unmatched, and superseded policies cannot settle a hold
+ok - only required-captain contributions are rows; other actors are counted
+ok - replaced-head verdict is stale and cannot create a captain requirement
+ok - unchecked ownership is disclosed and cannot prove silence
+ok - newest check with no verdict is distinct from passing and pending
+ok - a pipeline record bound to another head reports the row unbound
+ok - a lane with no mode= line reports unbound readiness on the board
+ok - a pull request body binding no pipeline record reports unverified readiness, never green
+ok - new maintainer comment wakes once and stays pending until acknowledged
+ok - new maintainer review wakes once and stays pending until acknowledged
+ok - new maintainer inline wakes once and stays pending until acknowledged
+ok - a listed collaborator bot and its re-raise remain review-bot fleet signals
+ok - review-bot watching is off until a home lists a bot
+ok - the armed allowlist is stable across working directories and policy toggles
+ok - ready-for-pr on a filed issue becomes a planning wake
+ok - a fresh open issue remains measured maintainer triage
+ok - an absent check lane remains missing across repeated observations
+ok - mixed freshness retains measured captain work and discloses the gap
+ok - malformed durable evidence cannot prove silence
+ok - a transient ready-for-pr label wakes and its exact acknowledgement survives replay
+ok - recorded judgment keeps its exact head and is stale immediately on a published replacement
+ok - verdict help and refusal name exactly the actors the command accepts
+ok - a current forge observation refreshes a verdict after a replacement
+ok - an unavailable current head leaves verdict freshness unknown
+ok - away yolo delivery is fleet work without granting merge authority
+actionable: PR https://github.com/o/r/pull/8 is registered but its ready line did not reach the parent channel (rc=3)
+ok - cross-home away yolo delivery is fleet work
+ok - retired ownership persists and unsupported forge remains visibly unmeasured
+ok - unsupported forge coverage is disclosed without inventing fleet work
+ok - held unsupported forge coverage remains unmeasured
+not ok - unsupported poll failed (fresh): /tmp/fm-contributions.ksYMVB/unsupported-poll-fresh/fakebin/date: line 2: /bin/date: No such file or directory
+/tmp/fm-contributions.ksYMVB/unsupported-poll-fresh/fakebin/date: line 2: /bin/date: No such file or directory
+/tmp/fm-contributions.ksYMVB/unsupported-poll-fresh/fakebin/date: line 2: /bin/date: No such file or directory
+/tmp/fm-contributions.ksYMVB/unsupported-poll-fresh/fakebin/date: line 2: /bin/date: No such file or directory
+/tmp/fm-contributions.ksYMVB/unsupported-poll-fresh/fakebin/date: line 2: /bin/date: No such file or directory
+not ok - mixed legacy-error poll failed: /tmp/fm-contributions.ksYMVB/legacy-mixed-errors/fakebin/date: line 2: /bin/date: No such file or directory
+/tmp/fm-contributions.ksYMVB/legacy-mixed-errors/fakebin/date: line 2: /bin/date: No such file or directory
+/tmp/fm-contributions.ksYMVB/legacy-mixed-errors/fakebin/date: line 2: /bin/date: No such file or directory
+/tmp/fm-contributions.ksYMVB/legacy-mixed-errors/fakebin/date: line 2: /bin/date: No such file or directory
+/tmp/fm-contributions.ksYMVB/legacy-mixed-errors/fakebin/date: line 2: /bin/date: No such file or directory
+ok - shared contribution signal wakes once while retaining both acknowledgements
+ok - watcher keeps observer diagnostics separate from contribution wakes
+ok - expired child unsupported-forge coverage remains unmeasured
+ok - watcher surfaces one newly durable contribution signal without re-ringing it
+ok - parent consumes measured child coverage and refuses expired child silence
+ok - unreadable pending signals refuse an empty-inbox claim
+ok - record task identity is the directory dirname/basename named
+ok - snapshot and pending create nothing in a home without state
+tests/fm-contributions.test.sh: line 993: /bin/date: No such file or directory
+/tmp/fm-contributions.ksYMVB/budget-exhaust/fakebin/date: line 2: /bin/date: No such file or directory
+/tmp/fm-contributions.ksYMVB/budget-exhaust/fakebin/date: line 2: /bin/date: No such file or directory
+{run-worktree}/bin/fm-contributions.sh: line 715: DEADLINE - : arithmetic syntax error: operand expected (error token is "- ")
+not ok - poll failed when its budget ran out (exhaust)
+tests/fm-contributions.test.sh: line 993: /bin/date: No such file or directory
+/tmp/fm-contributions.ksYMVB/budget-hang/fakebin/date: line 2: /bin/date: No such file or directory
+/tmp/fm-contributions.ksYMVB/budget-hang/fakebin/date: line 2: /bin/date: No such file or directory
+{run-worktree}/bin/fm-contributions.sh: line 715: DEADLINE - : arithmetic syntax error: operand expected (error token is "- ")
+not ok - poll failed when its budget ran out (hang)
+tests/fm-contributions.test.sh: line 1015: /bin/date: No such file or directory
+/tmp/fm-contributions.ksYMVB/genuine-failure/fakebin/date: line 2: /bin/date: No such file or directory
+/tmp/fm-contributions.ksYMVB/genuine-failure/fakebin/date: line 2: /bin/date: No such file or directory
+{run-worktree}/bin/fm-contributions.sh: line 715: DEADLINE - : arithmetic syntax error: operand expected (error token is "- ")
+not ok - poll failed on a genuine forge failure
+/tmp/fm-contributions.ksYMVB/retry-http-500-once/fakebin/date: line 2: /bin/date: No such file or directory
+/tmp/fm-contributions.ksYMVB/retry-http-500-once/fakebin/date: line 2: /bin/date: No such file or directory
+/tmp/fm-contributions.ksYMVB/retry-http-500-once/fakebin/date: line 2: /bin/date: No such file or directory
+/tmp/fm-contributions.ksYMVB/retry-http-500-once/fakebin/date: line 2: /bin/date: No such file or directory
+/tmp/fm-contributions.ksYMVB/retry-http-500-once/fakebin/date: line 2: /bin/date: No such file or directory
+not ok - poll failed after one transient HTTP 500
+/tmp/fm-contributions.ksYMVB/retry-http-500-twice/fakebin/date: line 2: /bin/date: No such file or directory
+/tmp/fm-contributions.ksYMVB/retry-http-500-twice/fakebin/date: line 2: /bin/date: No such file or directory
+/tmp/fm-contributions.ksYMVB/retry-http-500-twice/fakebin/date: line 2: /bin/date: No such file or directory
+/tmp/fm-contributions.ksYMVB/retry-http-500-twice/fakebin/date: line 2: /bin/date: No such file or directory
+/tmp/fm-contributions.ksYMVB/retry-http-500-twice/fakebin/date: line 2: /bin/date: No such file or directory
+not ok - poll failed after two HTTP 500 responses
+/tmp/fm-contributions.ksYMVB/no-retry-http-404/fakebin/date: line 2: /bin/date: No such file or directory
+/tmp/fm-contributions.ksYMVB/no-retry-http-404/fakebin/date: line 2: /bin/date: No such file or directory
+/tmp/fm-contributions.ksYMVB/no-retry-http-404/fakebin/date: line 2: /bin/date: No such file or directory
+/tmp/fm-contributions.ksYMVB/no-retry-http-404/fakebin/date: line 2: /bin/date: No such file or directory
+/tmp/fm-contributions.ksYMVB/no-retry-http-404/fakebin/date: line 2: /bin/date: No such file or directory
+not ok - poll failed after an HTTP 404
+/tmp/fm-contributions.ksYMVB/real-gh-dns/fakebin/date: line 2: /bin/date: No such file or directory
+/tmp/fm-contributions.ksYMVB/real-gh-dns/fakebin/date: line 2: /bin/date: No such file or directory
+/tmp/fm-contributions.ksYMVB/real-gh-dns/fakebin/date: line 2: /bin/date: No such file or directory
+/tmp/fm-contributions.ksYMVB/real-gh-dns/fakebin/date: line 2: /bin/date: No such file or directory
+/tmp/fm-contributions.ksYMVB/real-gh-dns/fakebin/date: line 2: /bin/date: No such file or directory
+not ok - poll failed on a real gh DNS error shape
+/tmp/fm-contributions.ksYMVB/next-url-no-stale-diagnostic/fakebin/date: line 2: /bin/date: No such file or directory
+/tmp/fm-contributions.ksYMVB/next-url-no-stale-diagnostic/fakebin/date: line 2: /bin/date: No such file or directory
+/tmp/fm-contributions.ksYMVB/next-url-no-stale-diagnostic/fakebin/date: line 2: /bin/date: No such file or directory
+/tmp/fm-contributions.ksYMVB/next-url-no-stale-diagnostic/fakebin/date: line 2: /bin/date: No such file or directory
+/tmp/fm-contributions.ksYMVB/next-url-no-stale-diagnostic/fakebin/date: line 2: /bin/date: No such file or directory
+not ok - poll failed while a GitHub issue followed a failed PR read
+/tmp/fm-contributions.ksYMVB/shared-once-ok/fakebin/date: line 2: /bin/date: No such file or directory
+/tmp/fm-contributions.ksYMVB/shared-once-ok/fakebin/date: line 2: /bin/date: No such file or directory
+/tmp/fm-contributions.ksYMVB/shared-once-ok/fakebin/date: line 2: /bin/date: No such file or directory
+/tmp/fm-contributions.ksYMVB/shared-once-ok/fakebin/date: line 2: /bin/date: No such file or directory
+/tmp/fm-contributions.ksYMVB/shared-once-ok/fakebin/date: line 2: /bin/date: No such file or directory
+not ok - shared-owner poll failed (ok)
+/tmp/fm-contributions.ksYMVB/terminal-merged/fakebin/date: line 2: /bin/date: No such file or directory
+/tmp/fm-contributions.ksYMVB/terminal-merged/fakebin/date: line 2: /bin/date: No such file or directory
+/tmp/fm-contributions.ksYMVB/terminal-merged/fakebin/date: line 2: /bin/date: No such file or directory
+/tmp/fm-contributions.ksYMVB/terminal-merged/fakebin/date: line 2: /bin/date: No such file or directory
+/tmp/fm-contributions.ksYMVB/terminal-merged/fakebin/date: line 2: /bin/date: No such file or directory
+not ok - terminal observation poll failed (merged)
+/tmp/fm-contributions.ksYMVB/terminal-late-owner/fakebin/date: line 2: /bin/date: No such file or directory
+/tmp/fm-contributions.ksYMVB/terminal-late-owner/fakebin/date: line 2: /bin/date: No such file or directory
+/tmp/fm-contributions.ksYMVB/terminal-late-owner/fakebin/date: line 2: /bin/date: No such file or directory
+/tmp/fm-contributions.ksYMVB/terminal-late-owner/fakebin/date: line 2: /bin/date: No such file or directory
+/tmp/fm-contributions.ksYMVB/terminal-late-owner/fakebin/date: line 2: /bin/date: No such file or directory
+not ok - initial terminal observation poll failed
+/tmp/fm-contributions.ksYMVB/multi-owner-open/fakebin/date: line 2: /bin/date: No such file or directory
+/tmp/fm-contributions.ksYMVB/multi-owner-open/fakebin/date: line 2: /bin/date: No such file or directory
+/tmp/fm-contributions.ksYMVB/multi-owner-open/fakebin/date: line 2: /bin/date: No such file or directory
+/tmp/fm-contributions.ksYMVB/multi-owner-open/fakebin/date: line 2: /bin/date: No such file or directory
+/tmp/fm-contributions.ksYMVB/multi-owner-open/fakebin/date: line 2: /bin/date: No such file or directory
+not ok - interrupted multi-owner poll failed
+/tmp/fm-contributions.ksYMVB/done-open/fakebin/date: line 2: /bin/date: No such file or directory
+/tmp/fm-contributions.ksYMVB/done-open/fakebin/date: line 2: /bin/date: No such file or directory
+/tmp/fm-contributions.ksYMVB/done-open/fakebin/date: line 2: /bin/date: No such file or directory
+/tmp/fm-contributions.ksYMVB/done-open/fakebin/date: line 2: /bin/date: No such file or directory
+/tmp/fm-contributions.ksYMVB/done-open/fakebin/date: line 2: /bin/date: No such file or directory
+not ok - poll of a done task failed
+ok - a home with many settled records still observes its open PR within the check bound
+ok - a home with many settled records and a malformed one still observes its open PR within the check bound
+ok - a record without a trailing newline stays readable beside its neighbours
+ok - records beyond one read batch are all read
+tests/fm-contributions.test.sh: line 1533: /bin/date: No such file or directory
+/tmp/fm-contributions.ksYMVB/reservation/fakebin/date: line 2: /bin/date: No such file or directory
+/tmp/fm-contributions.ksYMVB/reservation/fakebin/date: line 2: /bin/date: No such file or directory
+{run-worktree}/bin/fm-contributions.sh: line 715: DEADLINE - : arithmetic syntax error: operand expected (error token is "- ")
+not ok - reservation poll failed
+/tmp/fm-contributions.ksYMVB/three-second-pr/fakebin/date: line 2: /bin/date: No such file or directory
+/tmp/fm-contributions.ksYMVB/three-second-pr/fakebin/date: line 2: /bin/date: No such file or directory
+/tmp/fm-contributions.ksYMVB/three-second-pr/fakebin/date: line 2: /bin/date: No such file or directory
+/tmp/fm-contributions.ksYMVB/three-second-pr/fakebin/date: line 2: /bin/date: No such file or directory
+/tmp/fm-contributions.ksYMVB/three-second-pr/fakebin/date: line 2: /bin/date: No such file or directory
+not ok - a 3-second-read PR observation failed
+tests/fm-contributions.test.sh: line 1571: /bin/date: No such file or directory
+/tmp/fm-contributions.ksYMVB/slow-kill/fakebin/date: line 2: /bin/date: No such file or directory
+/tmp/fm-contributions.ksYMVB/slow-kill/fakebin/date: line 2: /bin/date: No such file or directory
+{run-worktree}/bin/fm-contributions.sh: line 715: DEADLINE - : arithmetic syntax error: operand expected (error token is "- ")
+not ok - poll failed on a deadline-killed slow read
+tests/fm-contributions.test.sh: line 1594: /bin/date: No such file or directory
+/tmp/fm-contributions.ksYMVB/unmeasured-tail/fakebin/date: line 2: /bin/date: No such file or directory
+/tmp/fm-contributions.ksYMVB/unmeasured-tail/fakebin/date: line 2: /bin/date: No such file or directory
+/tmp/fm-contributions.ksYMVB/unmeasured-tail/fakebin/date: line 2: /bin/date: No such file or directory
+/tmp/fm-contributions.ksYMVB/unmeasured-tail/fakebin/date: line 2: /bin/date: No such file or directory
+/tmp/fm-contributions.ksYMVB/unmeasured-tail/fakebin/date: line 2: /bin/date: No such file or directory
+not ok - poll failed after an unmeasured first URL
+tests/fm-contributions.test.sh: line 1670: /bin/date: No such file or directory
+/tmp/fm-contributions.ksYMVB/check-bound-budget/fakebin/date: line 2: /bin/date: No such file or directory
+/tmp/fm-contributions.ksYMVB/check-bound-budget/fakebin/date: line 2: /bin/date: No such file or directory
+{run-worktree}/bin/fm-contributions.sh: line 715: DEADLINE - : arithmetic syntax error: operand expected (error token is "- ")
+not ok - poll failed under a small watcher check bound
+tests/fm-contributions.test.sh: line 1691: /bin/date: No such file or directory
+tests/fm-contributions.test.sh: line 1695: /bin/date: No such file or directory
+/tmp/fm-contributions.ksYMVB/arm-budget-configured/fakebin/date: line 2: /bin/date: No such file or directory
+/tmp/fm-contributions.ksYMVB/arm-budget-configured/fakebin/date: line 2: /bin/date: No such file or directory
+{run-worktree}/bin/fm-contributions.sh: line 715: DEADLINE - : arithmetic syntax error: operand expected (error token is "- ")
+not ok - configured check shim failed
+/tmp/fm-contributions.ksYMVB/failure-episode/fakebin/date: line 2: /bin/date: No such file or directory
+/tmp/fm-contributions.ksYMVB/failure-episode/fakebin/date: line 2: /bin/date: No such file or directory
+/tmp/fm-contributions.ksYMVB/failure-episode/fakebin/date: line 2: /bin/date: No such file or directory
+/tmp/fm-contributions.ksYMVB/failure-episode/fakebin/date: line 2: /bin/date: No such file or directory
+/tmp/fm-contributions.ksYMVB/failure-episode/fakebin/date: line 2: /bin/date: No such file or directory
+not ok - poll at 2026-09-16T09:00:00Z failed
+not ok - the first failure of an episode did not wake with its cause: 
+/tmp/fm-contributions.ksYMVB/late-owner-failure-episode/fakebin/date: line 2: /bin/date: No such file or directory
+/tmp/fm-contributions.ksYMVB/late-owner-failure-episode/fakebin/date: line 2: /bin/date: No such file or directory
+/tmp/fm-contributions.ksYMVB/late-owner-failure-episode/fakebin/date: line 2: /bin/date: No such file or directory
+/tmp/fm-contributions.ksYMVB/late-owner-failure-episode/fakebin/date: line 2: /bin/date: No such file or directory
+/tmp/fm-contributions.ksYMVB/late-owner-failure-episode/fakebin/date: line 2: /bin/date: No such file or directory
+not ok - initial failing poll failed
+/tmp/fm-contributions.ksYMVB/retire-gone/fakebin/date: line 2: /bin/date: No such file or directory
+/tmp/fm-contributions.ksYMVB/retire-gone/fakebin/date: line 2: /bin/date: No such file or directory
+/tmp/fm-contributions.ksYMVB/retire-gone/fakebin/date: line 2: /bin/date: No such file or directory
+/tmp/fm-contributions.ksYMVB/retire-gone/fakebin/date: line 2: /bin/date: No such file or directory
+/tmp/fm-contributions.ksYMVB/retire-gone/fakebin/date: line 2: /bin/date: No such file or directory
+not ok - failing poll failed
+/tmp/fm-contributions.ksYMVB/retire-late-owner/fakebin/date: line 2: /bin/date: No such file or directory
+/tmp/fm-contributions.ksYMVB/retire-late-owner/fakebin/date: line 2: /bin/date: No such file or directory
+/tmp/fm-contributions.ksYMVB/retire-late-owner/fakebin/date: line 2: /bin/date: No such file or directory
+/tmp/fm-contributions.ksYMVB/retire-late-owner/fakebin/date: line 2: /bin/date: No such file or directory
+/tmp/fm-contributions.ksYMVB/retire-late-owner/fakebin/date: line 2: /bin/date: No such file or directory
+not ok - late-owner poll failed
+ok - retire is idempotent and refuses non-captain, unknown, malformed and signal-bearing pairs
+ok - an acknowledged unanswered thread under a hold is raised again after a day, daily, until the author replies
+ok - a resolved thread with no reply counts as answered
+ok - only inline threads and reviews requesting changes with text, no author reply, resolution or later verdict are tracked as unanswered
+ok - the reply age is a validated seconds setting
+ok - a closed pull request stops raising its threads
+/tmp/fm-contributions.ksYMVB/reraise-off/fakebin/date: line 2: /bin/date: No such file or directory
+/tmp/fm-contributions.ksYMVB/reraise-off/fakebin/date: line 2: /bin/date: No such file or directory
+/tmp/fm-contributions.ksYMVB/reraise-off/fakebin/date: line 2: /bin/date: No such file or directory
+/tmp/fm-contributions.ksYMVB/reraise-off/fakebin/date: line 2: /bin/date: No such file or directory
+/tmp/fm-contributions.ksYMVB/reraise-off/fakebin/date: line 2: /bin/date: No such file or directory
+not ok - first poll without a reply age failed
+ok - arm copies a configured reply age into the generated check
+ok - a many-review PR stores only classified review fields and stays readable
+not ok - 26 contribution regressions
+EXIT:1

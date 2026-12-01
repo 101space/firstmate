@@ -1,0 +1,58 @@
+firstmate head-binding readiness guard: real bin/fm-pr-check.sh against a disposable fake forge
+fixture: /tmp/fm-manual (home, worker copy, fake gh on PATH); live head 2222222222222222222222222222222222222222
+
+$ fm-pr-check.sh task-a https://github.com/o/r/pull/4   # moved head: body attests an older commit
+  live head: 2222222222222222222222222222222222222222
+  body: <!-- no-mistakes-pipeline-attestation:v1 {"head_sha":"1111111111111111111111111111111111111111","steps":[]} -->
+error: the pipeline record in the body of https://github.com/o/r/pull/4 does not attest the head it holds (2222222222222222222222222222222222222222), so this pull request cannot pass its repository's own check: the pipeline record attests 1111111111111111111111111111111111111111, not the pull request head 2222222222222222222222222222222222222222
+  exit=1
+  registered: no
+  merge watch armed: no
+
+$ fm-pr-check.sh task-a https://github.com/o/r/pull/4   # body attests the live head
+  live head: 2222222222222222222222222222222222222222
+  body: <!-- no-mistakes-pipeline-attestation:v1 {"head_sha":"2222222222222222222222222222222222222222","steps":[]} -->
+armed: state/task-a.check.sh
+  exit=0
+  registered: yes (pr= recorded)
+  merge watch armed: yes
+
+$ fm-pr-check.sh task-a https://github.com/o/r/pull/4   # adversarial: prose quotes the live head, then a stale record and a second record on the same line
+  live head: 2222222222222222222222222222222222222222
+  body: The pipeline validated 2222222222222222222222222222222222222222 in an earlier run.  <!-- no-mistakes-pipeline-attestation:v1 {"head_sha":"1111111111111111111111111111111111111111","steps":[]} --> <!-- no-mistakes-pipeline-attestation:v1 {"head_sha":"2222222222222222222222222222222222222222","steps":[]} -->
+error: the pipeline record in the body of https://github.com/o/r/pull/4 does not attest the head it holds (2222222222222222222222222222222222222222), so this pull request cannot pass its repository's own check: the pipeline record attests 1111111111111111111111111111111111111111, not the pull request head 2222222222222222222222222222222222222222
+  exit=1
+  registered: no
+  merge watch armed: no
+
+$ fm-pr-check.sh task-a https://github.com/o/r/pull/4   # legacy record with no mode= line, stale body
+  live head: 2222222222222222222222222222222222222222
+  body: <!-- no-mistakes-pipeline-attestation:v1 {"head_sha":"1111111111111111111111111111111111111111","steps":[]} -->
+error: the pipeline record in the body of https://github.com/o/r/pull/4 does not attest the head it holds (2222222222222222222222222222222222222222), so this pull request cannot pass its repository's own check: the pipeline record attests 1111111111111111111111111111111111111111, not the pull request head 2222222222222222222222222222222222222222
+  exit=1
+  registered: no
+  merge watch armed: no
+
+$ fm-pr-check.sh task-a https://github.com/o/r/pull/4   # legacy record with no mode= line, bound body
+  live head: 2222222222222222222222222222222222222222
+  body: <!-- no-mistakes-pipeline-attestation:v1 {"head_sha":"2222222222222222222222222222222222222222","steps":[]} -->
+armed: state/task-a.check.sh
+  exit=0
+  registered: yes (pr= recorded)
+  merge watch armed: yes
+
+$ fm-pr-check.sh task-a https://github.com/o/r/pull/4   # pr_text=manual lane: pipeline never writes the body
+  live head: 2222222222222222222222222222222222222222
+  body: <!-- no-mistakes-pipeline-attestation:v1 {"head_sha":"1111111111111111111111111111111111111111","steps":[]} -->
+armed: state/task-a.check.sh
+  exit=0
+  registered: yes (pr= recorded)
+  merge watch armed: yes
+
+$ fm-pr-check.sh task-a https://github.com/o/r/pull/4   # direct-PR lane: worker-written body with no record
+  live head: 2222222222222222222222222222222222222222
+  body: worker-written body, no pipeline record
+armed: state/task-a.check.sh
+  exit=0
+  registered: yes (pr= recorded)
+  merge watch armed: yes

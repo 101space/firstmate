@@ -1,0 +1,27 @@
+firstmate head-binding merge preflight: real bin/fm-pr-merge.sh against a disposable fake forge
+fixture: /tmp/fm-manual (home, worker copy, fake gh on PATH)
+
+$ fm-pr-merge.sh task-a https://github.com/o/r/pull/4   # moved head: body attestation names an older commit
+  live head: 2222222222222222222222222222222222222222
+  body: <!-- no-mistakes-pipeline-attestation:v1 {"head_sha":"1111111111111111111111111111111111111111","steps":[]} -->
+error: the pipeline record in the body of https://github.com/o/r/pull/4 does not attest the head it holds (2222222222222222222222222222222222222222), so this pull request cannot pass its repository's own check: the pipeline record attests 1111111111111111111111111111111111111111, not the pull request head 2222222222222222222222222222222222222222
+  exit=1
+  forge merge call: none
+
+$ fm-pr-merge.sh task-a https://github.com/o/r/pull/4   # body attestation names the live head
+  live head: 2222222222222222222222222222222222222222
+  body: <!-- no-mistakes-pipeline-attestation:v1 {"head_sha":"2222222222222222222222222222222222222222","steps":[]} -->
+armed: state/task-a.check.sh
+verified: https://github.com/o/r/pull/4 is open and mergeable, with every unwaived required check reported and every unwaived check green at head 2222222222222222222222222222222222222222
+verified: https://github.com/o/r/pull/4 is merged (state=MERGED, merged=true, isInMergeQueue=false)
+  exit=0
+  forge merge call: pr merge 4 --repo o/r --match-head-commit 2222222222222222222222222222222222222222 --squash
+
+$ fm-pr-merge.sh task-a https://github.com/o/r/pull/4   # adversarial: prose quotes the live head above a stale record
+  live head: 2222222222222222222222222222222222222222
+  body: The pipeline validated 2222222222222222222222222222222222222222 earlier.
+
+<!-- no-mistakes-pipeline-attestation:v1 {"head_sha":"1111111111111111111111111111111111111111","steps":[]} -->
+error: the pipeline record in the body of https://github.com/o/r/pull/4 does not attest the head it holds (2222222222222222222222222222222222222222), so this pull request cannot pass its repository's own check: the pipeline record attests 1111111111111111111111111111111111111111, not the pull request head 2222222222222222222222222222222222222222
+  exit=1
+  forge merge call: none
