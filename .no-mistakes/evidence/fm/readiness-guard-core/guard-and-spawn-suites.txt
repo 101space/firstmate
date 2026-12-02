@@ -1,0 +1,20 @@
+# bash tests/fm-dod-attestation.test.sh  (offline contract tests of the guard, incl. restricted-PATH no-network case)
+1..12
+ok - a pipeline record naming the live head is bound
+ok - a pipeline record naming a 64-digit live head is bound
+ok - a pipeline record stamped for an earlier head is refused and names both commits
+ok - a body with no pipeline attestation is unverified, marker or not
+ok - an attestation that names no head is unverified
+ok - a missing or malformed body or head reads as unverified
+ok - a head quoted in prose before the record decides nothing
+ok - the first attestation comment decides, as the forge's verifier does
+ok - a bare head outside the record never binds, and an unterminated record is unverified
+ok - the guard publishes the attested head and the parser returns only a marker-bearing head
+ok - the guard always reports exactly one of bound, refused, or unverified
+ok - the guard decides bound, refused and unverified with no network and no interpreter
+FM_TEST_COMPLETE
+
+# bash tests/fm-spawn-manual-pr-text.test.sh  (spawn records pr_text for both postures)
+ok - fm-spawn: a brief and registry that agree on pr=manual or pr=auto both launch
+ok - fm-spawn: a brief and registry that disagree on pr=manual refuse before launch in both directions
+# all fm-spawn-manual-pr-text tests passed

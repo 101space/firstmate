@@ -1,0 +1,13 @@
+# Independent drive of bin/fm-dod-lib.sh's guard (real function, bodies I authored from the documented parse rule)
+# HEAD=2222...  STALE=1111...
+rc=0 outcome=bound      attested=2222222222222222222222222222222222222222 | record names the live head
+rc=1 outcome=refused    attested=1111111111111111111111111111111111111111 | record names an earlier head (the incident)
+rc=2 outcome=unverified attested=<none>                                   | body with no attestation
+rc=2 outcome=unverified attested=<none>                                   | body could not be read
+rc=2 outcome=unverified attested=<none>                                   | live head could not be read
+rc=2 outcome=unverified attested=<none>                                   | terminator BEFORE the marker, none after (round-8 hardening)
+rc=0 outcome=bound      attested=2222222222222222222222222222222222222222 | same line, marker then its own close
+rc=1 outcome=refused    attested=1111111111111111111111111111111111111111 | prose quoting the live head before a stale record
+rc=1 outcome=refused    attested=1111111111111111111111111111111111111111 | head_sha after the record closed
+rc=2 outcome=unverified attested=<none>                                   | unterminated record
+rc=0 outcome=bound      attested=2222222222222222222222222222222222222222 | two records on one line: the first decides
