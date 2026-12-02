@@ -1,0 +1,6 @@
+BASE COMMIT 865424b product, host without openssl
+exit=1
+stderr: /tmp/fm-base-2888974/bin/fm-pending-reply-lib.sh: line 180: raw: unbound variable
+stderr: error: failed to create parent pending-reply expectation for domain
+pending records: 0
+inbox records: 0

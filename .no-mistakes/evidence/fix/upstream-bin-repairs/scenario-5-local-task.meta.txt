@@ -1,0 +1,6 @@
+kind=ship
+mode=local-only
+branch=fm/local-task
+project=/tmp/fm-case-guard.a6gC1T/project
+worktree=/tmp/fm-case-guard.a6gC1T/worker
+spawn_gen=fixture-1

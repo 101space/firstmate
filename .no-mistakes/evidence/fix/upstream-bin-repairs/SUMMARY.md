@@ -1,23 +1,29 @@
-# Live validation: two upstream repairs (fix/upstream-bin-repairs)
+# Live validation: two upstream-ready internal repairs
 
-Base commit `4ffd3495`, change `702e8a5f`. Two self-contained repairs:
+Branch `fix/upstream-bin-repairs`, base `865424b`, target `073bd42`.
+All scenarios were driven against the real product entrypoints (`bin/fm-send.sh`,
+`bin/fm-pr-check.sh`, `bin/fm-merge-local.sh`) in disposable marked lab homes
+(`bin/fm-lab-home.sh create`) with throwaway git repositories under `/tmp`.
+The host itself has no `openssl` on PATH, so repair 1's target host class is the
+live environment, not an emulation.
 
-1. `bin/fm-pending-reply-lib.sh` — `fm_pending_reply_new_id` initializes `raw`/`hex` and falls back to `openssl` → `shasum` → `sha256sum`.
-2. `bin/fm-dod-lib.sh` + `bin/fm-pr-check.sh` + `bin/fm-pr-merge.sh` — new `control-locked` pin mode, selected only for the gate a merge runs while it already holds the task's control lock.
+| # | Scenario | Result | Evidence |
+|---|----------|--------|----------|
+| 1 | A marked secondmate steer on an openssl-less host mints a 16-hex correlation id and delivers | pass | `scenario-1-2-marked-send-transcript.log` (`no-openssl`), `no-openssl-pending-reply-record.txt`, `no-openssl-inbox-record.msg` |
+| 2 | The same send with `openssl` and `shasum` absent (only `sha256sum`) still mints the id | pass | `scenario-1-2-marked-send-transcript.log` (`no-openssl-no-shasum`), `no-openssl-no-shasum-*` |
+| 2b | With no hashing tool at all the send refuses loudly with no partial state (documented boundary) | pass | `scenario-1-2-marked-send-transcript.log` (`no-openssl-no-shasum-no-sha256sum`) |
+| 3 | The base commit's product reproduces the reported failure on the same host | pass (reproduced) | `scenario-3-prefix-reproduction.log` |
+| 4a | The merge gate while the merge's control lock is held, without the marker, still refuses | pass (reproduced) | `scenario-4-6-local-only-merge-gate.log` (`repro-without-marker`) |
+| 4b | The same gate with the merge's exported `FM_MERGE_HOLDS_CONTROL_LOCK` marker records the local-only done head | pass | `scenario-4-6-local-only-merge-gate.log` (`merge-under-control-lock`), `scenario-4b-local-task.meta.txt` |
+| 5 | Adversarial: marker set but a concurrent metadata writer holds the task's metadata lock — the gate refuses and publishes nothing | pass | `scenario-5-metadata-lock-guard.log`, `scenario-5-local-task.meta.txt` |
+| 6 | The ordinary local-only landing still lands the pinned head | pass | `scenario-4-6-local-only-merge-gate.log` (`fm-merge-local.sh`) |
 
-## Environment
+Targeted regression test files (run on this openssl-less host):
 
-This host has **no `openssl`** on PATH (`shasum`/`sha256sum` present), i.e. it is the exact host class repair 1 targets. Every run used a throwaway `bin/fm-lab-home.sh` lab home under `/tmp` (removed in the same step) plus disposable git project/worktree fixtures, and a pristine base tree extracted with `git archive 4ffd3495` for before/after comparison. No operator fleet home, default tmux/Herdr session, or credential store was touched.
+- `tests/fm-merge-local.test.sh` — `targeted-tests-fm-merge-local.log` (includes
+  the new `control-locked` case).
+- `tests/fm-pending-reply.test.sh` — `targeted-tests-fm-pending-reply.log`
+  (runs the marked-send path through the real `bin/fm-send.sh`).
 
-## Scenarios
-
-| # | Scenario (what a user does) | Result | Evidence |
-|---|---|---|---|
-| S1 | A marked send (`bin/fm-send.sh` to a `kind=secondmate` task) on the openssl-less host | passes: `rc=0`, 16-hex corr `4888978e8be38a98`, pending-reply record written, inbox record delivered | `s1-send-fixed.log` |
-| S2 | Same marked send against the **unfixed** base tree | reproduces the report: `line 180: raw: unbound variable` → `failed to create parent pending-reply expectation` | `s1-send-base.log` |
-| S3 | Adversarial tool matrix (no `openssl`, no `shasum`, `sha256sum` only; then no hashing tool at all) | passes: `sha256sum` path mints a 16-hex id and creates the record; with no hashing tool the id is empty and creation refuses with rc=1 (no unbound-variable crash) | `s3-hashing-matrix.log` |
-| S4 | A real `bin/fm-pr-merge.sh` run for a `mode=local-only` task (its readiness gate pins the local done head while the merge holds the control lock) | passes: gate succeeds, `local_done_head=` recorded exactly once, run continues to the forge read; **base tree refuses** with `local-only done head could not be recorded` and records nothing | `s4-merge-fixed.log`, `s4-merge-base.log` |
-| S5 | Adversarial lock guards through `bin/fm-pr-check.sh` merge mode | passes: (a) control lock held by another process, no merge marker → still refuses; (b) merge marker set but metadata lock held → still refuses; (c) free locks + marker → pins once with the worker HEAD | `s5-lock-guards.log` |
-| S6/S7 | The change's targeted suites: `tests/fm-merge-local.test.sh` (incl. new `control-locked` case) and `tests/fm-pending-reply.test.sh` | pass (9/9 and all pending-reply tests) | `s6-fm-merge-local.test.log`, `s7-fm-pending-reply.test.log` |
-
-Repair scope (two repairs, nothing else): `git diff --stat 4ffd3495..702e8a5f` touches only `bin/fm-dod-lib.sh`, `bin/fm-pending-reply-lib.sh`, `bin/fm-pr-check.sh`, `bin/fm-pr-merge.sh`, and the two test files/lint disables.
+Every lab home, git fixture and temporary copy was removed in the same run; the
+only surviving files are these evidence artifacts.

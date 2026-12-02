@@ -1,0 +1,41 @@
+fixture: project=/tmp/fm-case-merge.0u4YGP/project worktree=/tmp/fm-case-merge.0u4YGP/worker head=4f47aab8038f8f2daf51237d3f73b44964d26e2c base=a7d29e641b4d584fd1832f0fdae8dcac99a84d77
+--- repro-without-marker (FM_MERGE_HOLDS_CONTROL_LOCK=<unset>)
+exit=1
+meta appends local_done_head: 0
+RESULT scenario-4a pre-fix-shaped call: exit=--- repro-without-marker (FM_MERGE_HOLDS_CONTROL_LOCK=<unset>)
+exit=1
+  stderr: ●━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+  stderr: ●  WATCHER DOWN - SUPERVISION IS OFF
+  stderr: ●  1 task(s) in flight, but no watcher has a fresh beacon (last beat: never, grace 300s).
+  stderr: ●  Trust the emitted supervision protocol for this harness; do not use shell & for watcher repair.
+  stderr: ●  This is a supervision warning only; the guarded operation WILL still run.
+  stderr: ●  repair a missing or failed watcher cycle with the Pi tool fm_watch_arm_pi, or restart Pi with -e {run-worktree}/.pi/extensions/fm-primary-turnend-guard.ts -e {run-worktree}/.pi/extensions/fm-primary-pi-watch.ts if the extensions are not loaded.
+  stderr: ●━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+  stderr: error: local-only done head could not be recorded or differs from the recorded head; revised work requires a new task/approval record
+1 pinned=0
+--- merge-under-control-lock (FM_MERGE_HOLDS_CONTROL_LOCK=1)
+exit=0
+meta pr=: https://github.com/kunchenguid/firstmate/pull/1234
+meta local_done_head: 4f47aab8038f8f2daf51237d3f73b44964d26e2c (want 4f47aab8038f8f2daf51237d3f73b44964d26e2c)
+poll armed: yes
+RESULT scenario-4b merge-under-control-lock: exit=--- merge-under-control-lock (FM_MERGE_HOLDS_CONTROL_LOCK=1)
+exit=0
+  stderr: WARNING: watcher still down (same stale episode; last beat: never, grace 300s) - full banner already printed this episode.
+  stderr: contributions: jq unavailable; coverage is unconfirmed
+0 pinned=4f47aab8038f8f2daf51237d3f73b44964d26e2c
+--- adversarial-meta-held (FM_MERGE_HOLDS_CONTROL_LOCK=1)
+exit=1
+RESULT scenario-5 metadata held by another writer: exit=--- adversarial-meta-held (FM_MERGE_HOLDS_CONTROL_LOCK=1)
+exit=1
+  stderr: WARNING: watcher still down (same stale episode; last beat: never, grace 300s) - full banner already printed this episode.
+  stderr: error: local-only done head could not be recorded or differs from the recorded head; revised work requires a new task/approval record
+1 meta=unchanged
+--- bin/fm-merge-local.sh local-task
+exit=0
+project main=4f47aab8038f8f2daf51237d3f73b44964d26e2c (want 4f47aab8038f8f2daf51237d3f73b44964d26e2c)
+approved.txt=approved X
+project dirty: 
+RESULT scenario-6 real local-only landing: exit=0
+driver summary
+case=/tmp/fm-case-merge.0u4YGP
+head=4f47aab8038f8f2daf51237d3f73b44964d26e2c base=a7d29e641b4d584fd1832f0fdae8dcac99a84d77

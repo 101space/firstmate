@@ -1,0 +1,7 @@
+driver holds: /tmp/fm-case-guard.a6gC1T/home/state/.control-local-task.lock
+driver holds: /tmp/fm-case-guard.a6gC1T/home/state/.meta-local-task.lock
+fm-pr-check exit=1
+meta unchanged: yes
+local_done_head lines: 0
+pr= recorded: 0
+RESULT scenario-5: PASS (refused under a foreign metadata lock, no unlocked publish)

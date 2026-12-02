@@ -1,0 +1,9 @@
+kind=ship
+mode=local-only
+branch=fm/local-task
+project=/tmp/fm-case-merge.0u4YGP/project
+worktree=/tmp/fm-case-merge.0u4YGP/worker
+spawn_gen=fixture-1
+
+local_done_head=4f47aab8038f8f2daf51237d3f73b44964d26e2c
+pr=https://github.com/kunchenguid/firstmate/pull/1234

@@ -1,0 +1,30 @@
+=== no-openssl ===
+PATH=/tmp/fm-lab-send-a.ZXu8Cu/fakebin:/run/wrappers/bin:~/.pi/agent/bin:~/.local/bin:~/go/bin:~/.cargo/bin:~/bin:/opt/homebrew/bin:/opt/homebrew/sbin:/usr/local/bin:/usr/local/sbin:/usr/bin:/bin:/usr/sbin:/sbin:~/.nix-profile/bin:/nix/profile/bin:~/.local/state/nix/profile/bin:/etc/profiles/per-user/nixos/bin:/nix/var/nix/profiles/default/bin:/run/current-system/sw/bin:/nix/store/vv5bna641lxwxm0nqgy20134y7wivsvp-systemd-260.2/bin:/nix/store/9v1503vs5vnfmk2j26qdqyiqyw6c701w-gnugrep-3.12/bin
+tools present: shasum sha256sum
+running: bin/fm-send.sh domain 'please summarize fleet health'
+fm-send exit=0
+inbox record: /tmp/fm-lab-send-a.ZXu8Cu/state/domain.inbox/001.msg
+pending-reply record: /tmp/fm-lab-send-a.ZXu8Cu/state/pending-replies/307be80480d394b1
+corr id '307be80480d394b1' length=16
+delivery marked at enqueue: yes
+RESULT no-openssl: PASS
+=== no-openssl-no-shasum ===
+PATH=/tmp/fm-lab-send-b.j7jGwd/shim
+tools present: sha256sum
+running: bin/fm-send.sh domain 'please summarize fleet health'
+fm-send exit=0
+inbox record: /tmp/fm-lab-send-b.j7jGwd/state/domain.inbox/001.msg
+pending-reply record: /tmp/fm-lab-send-b.j7jGwd/state/pending-replies/5a9e0583d9867f6b
+corr id '5a9e0583d9867f6b' length=16
+delivery marked at enqueue: yes
+RESULT no-openssl-no-shasum: PASS
+=== no-openssl-no-shasum-no-sha256sum ===
+PATH=/tmp/fm-lab-send-c.wYDQJr/shim
+tools present: 
+running: bin/fm-send.sh domain 'please summarize fleet health'
+fm-send exit=1
+inbox record: 
+pending-reply record: 
+RESULT no-openssl-no-shasum-no-sha256sum: FAIL (no pending-reply record)
+summary: no-openssl=0 no-openssl-no-shasum=0 no-hash-tool=1
+labs: /tmp/fm-lab-send-a.ZXu8Cu /tmp/fm-lab-send-b.j7jGwd /tmp/fm-lab-send-c.wYDQJr
