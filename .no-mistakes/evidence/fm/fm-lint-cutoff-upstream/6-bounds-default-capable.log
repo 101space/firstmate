@@ -1,0 +1,3 @@
+fm-lint.sh: ShellCheck 0.11.0 (pinned 0.11.0)
+fm-lint.sh: full ShellCheck extended analysis enabled
+fm-lint.sh: per-root bounds enforced (default): 1200s deadline, 12582912 KiB address space per root

@@ -1,0 +1,27 @@
+format	fm-lint-roots-v1
+meta	shellcheck_version	0.11.0
+meta	platform	Linux x86_64
+meta	image_os	unknown
+meta	image_version	unknown
+meta	mode	full
+meta	partition	all
+meta	jobs	2
+meta	bounds_enforced	1
+meta	bounds_request	default
+meta	root_deadline_seconds	1200
+meta	root_kill_grace_seconds	5
+meta	root_memory_limit_kib	12582912
+meta	timing_mechanism	perl
+begin	2	/tmp/fm-live.4UoNeZ/6-bounds-default-capable/b.sh	1	full	1796335927208
+begin	1	/tmp/fm-live.4UoNeZ/6-bounds-default-capable/a.sh	0	full	1796335927209
+end	2	/tmp/fm-live.4UoNeZ/6-bounds-default-capable/b.sh	1	full	1796335927208	1796335927284	76	0	ok	unavailable	1
+begin	4	/tmp/fm-live.4UoNeZ/6-bounds-default-capable/d.sh	1	full	1796335927285
+end	1	/tmp/fm-live.4UoNeZ/6-bounds-default-capable/a.sh	0	full	1796335927209	1796335927285	76	0	ok	unavailable	1
+begin	3	/tmp/fm-live.4UoNeZ/6-bounds-default-capable/c.sh	0	full	1796335927286
+end	3	/tmp/fm-live.4UoNeZ/6-bounds-default-capable/c.sh	0	full	1796335927286	1796335927362	76	0	ok	unavailable	1
+end	4	/tmp/fm-live.4UoNeZ/6-bounds-default-capable/d.sh	1	full	1796335927285	1796335927362	77	0	ok	unavailable	1
+meta	roots_begun	4
+meta	roots_completed	4
+meta	roots_unfinished	0
+meta	shellcheck_sweep	ok
+meta	result_exit	0

@@ -1,0 +1,144 @@
+SCENARIO 1 (1-opt-out): killed root is a cut-off sweep, not findings
+  PASS run status is cut-off (75) (exit 75)
+  PASS replayed output names the cut-off
+  PASS cut-off names the killed root
+  PASS cut-off records the signal and exit status
+  PASS cut-off states no verdict was reached
+  PASS cut-off says the run must be retried
+  PASS summary reports the cut-off sweep
+  PASS no findings surfaced for the killed root
+  PASS cut-off sweep never claims completion
+  PASS sidecar classifies the killed root as cut-off
+  PASS sidecar records shellcheck_sweep=cut-off
+  PASS sidecar records the cut-off exit status
+  PASS telemetry records shellcheck_sweep=cut-off
+  PASS clean root keeps its ok verdict
+  (opt-out; log: 1-opt-out.log)
+SCENARIO 1 (1-bounded): killed root is a cut-off sweep, not findings
+  PASS run status is cut-off (75) (exit 75)
+  PASS replayed output names the cut-off
+  PASS cut-off names the killed root
+  PASS cut-off records the signal and exit status
+  PASS cut-off states no verdict was reached
+  PASS cut-off says the run must be retried
+  PASS summary reports the cut-off sweep
+  PASS no findings surfaced for the killed root
+  PASS cut-off sweep never claims completion
+  PASS sidecar classifies the killed root as cut-off
+  PASS sidecar records shellcheck_sweep=cut-off
+  PASS sidecar records the cut-off exit status
+  PASS telemetry records shellcheck_sweep=cut-off
+  PASS clean root keeps its ok verdict
+  (bounded; log: 1-bounded.log)
+SCENARIO 2 (2-findings-real-shellcheck): a findings-only sweep stays a completed exit-1 verdict
+  PASS findings sweep exits 1 (exit 1)
+  PASS real ShellCheck finding is replayed
+  PASS completed findings summary is printed
+  PASS findings summary separates itself from a cut-off
+  PASS sidecar records shellcheck_sweep=findings
+  PASS sidecar records the findings exit status
+  PASS telemetry records shellcheck_sweep=findings
+SCENARIO 3 (3-mixed-cutoff-and-findings): a cut-off root outranks findings but keeps their diagnostics
+  PASS mixed sweep exits 75 (exit 75)
+  PASS summary counts the cut-off root
+  PASS summary names the cut-off root
+  PASS the other root's finding is not hidden
+  PASS mixed sweep never claims completion
+  PASS sidecar keeps the mixed sweep a cut-off
+  PASS telemetry keeps the mixed sweep a cut-off
+SCENARIO 4 (4a-cutoff-plus-failed): cut-off summary counts and names a failed root too
+  PASS mixed cut-off and failed sweep exits 75 (exit 75)
+  PASS summary counts both roots with no verdict
+  PASS summary names the killed root
+  PASS summary names the failed root
+  PASS summary does not claim the failed root was never checked
+  PASS sidecar keeps the mixed sweep a cut-off
+SCENARIO 4 (4b-cutoff-plus-never-begun): cut-off summary counts a root whose worker never began
+  PASS cut-off plus never-begun sweep exits 75 (exit 75)
+  PASS summary counts the never-begun root
+  PASS summary names the killed root
+  PASS summary names the never-begun root
+  PASS sidecar keeps the mixed sweep a cut-off
+  PASS telemetry keeps the mixed sweep a cut-off
+SCENARIO 5 (5a-findings-plus-failed): a failed root keeps a findings sweep incomplete
+  PASS incomplete sweep exits nonzero and not 75 (exit 1)
+  PASS the finding is still replayed
+  PASS the failed root is reported as a tool failure
+  PASS incomplete sweep never claims completion
+  PASS sidecar records shellcheck_sweep=incomplete
+SCENARIO 5 (5b-never-begun): a worker that dies before begin is never a clean sweep
+  PASS worker with no result exits 2 (exit 2)
+  PASS dead worker is reported
+  PASS sidecar keeps the completed root
+  PASS never-begun root is not miscounted as unfinished
+  PASS sidecar records shellcheck_sweep=incomplete
+  PASS telemetry records shellcheck_sweep=incomplete
+  PASS never-begun root never produces a completed sweep
+SCENARIO 5 (5c-unfinished): a worker that dies mid-root is never a clean sweep
+  PASS worker killed mid-root exits 2 (exit 2)
+  PASS dead worker is reported
+  PASS sidecar records the unfinished root
+  PASS sidecar keeps the completed root
+  PASS unfinished root records shellcheck_sweep=incomplete
+  PASS unfinished root never produces a completed sweep
+SCENARIO 6 (6-bounds-default-capable): bounds are the default on a capable host and keep the 12 GiB cap
+  PASS default bounded sweep is clean (exit 0)
+  PASS default posture discloses enforced bounds
+  PASS default posture keeps the 12 GiB cap
+  PASS default posture keeps the 1200s deadline
+  PASS sidecar records enforced bounds
+  PASS sidecar records the default posture
+  PASS sidecar keeps the 12 GiB per-root cap
+  PASS clean sweep records shellcheck_sweep=ok
+  PASS the run used both shards
+  PASS root a.sh was linted under the two-shard run
+  PASS root b.sh was linted under the two-shard run
+  PASS root c.sh was linted under the two-shard run
+  PASS root d.sh was linted under the two-shard run
+SCENARIO 7 (7-bounds-default-unenforceable): unenforceable default discloses unbounded lint and still lints
+  PASS unenforceable default still lints and passes (exit 0)
+  PASS default posture discloses unbounded lint
+  PASS disclosure warns a kill is possible
+  PASS root was actually linted
+  PASS sidecar records unbounded lint
+  PASS sidecar keeps the default posture
+SCENARIO 8 (8a-opt-out): the one explicit opt-out is disclosed and linted unbounded
+  PASS opt-out run is clean (exit 0)
+  PASS opt-out is disclosed by name
+  PASS opt-out discloses unbounded lint
+  PASS opt-out actually lints the root
+  PASS opt-out records unbounded lint
+  PASS sidecar records the opt-out posture
+SCENARIO 8 (8b-required-refusal): required bounds refuse instead of linting uncapped
+  PASS required-bounds refusal exits 2 (exit 2)
+  PASS refusal names the missing enforcement
+  PASS refusal names the required-bounds rule
+  PASS refusal never invoked ShellCheck for a root
+SCENARIO 8 (8c-invalid-value): an unrecognized bounds value is refused, not guessed
+  PASS invalid bounds value exits 2 (exit 2)
+  PASS refusal names the accepted values
+  PASS refusal echoes the invalid value
+  PASS invalid bounds value never invoked ShellCheck for a root
+SCENARIO 11 (11-partial-diagnostics-kill): a kill after partial diagnostics is still a cut-off, not findings
+  PASS partial-diagnostic kill exits 75 (exit 75)
+  PASS the partial diagnostic is replayed
+  PASS the cut-off statement is still emitted
+  PASS the cut-off says no verdict was reached
+  PASS the cut-off does not deny the root was checked
+  PASS partial diagnostics never produce a completed findings sweep
+  PASS sidecar keeps the partial-diagnostic kill a cut-off
+  PASS sidecar records the cut-off exit status
+SCENARIO 10 (10-source-following-under-default-bounds): source-following still requests external sources under default bounds
+  PASS explicit-path lint is clean (exit 0)
+  PASS source-following ran under the default bounded posture
+  PASS explicit-path lint still requests external sources
+  PASS source-following run recorded enforced bounds
+  PASS source-following root recorded its verdict
+SCENARIO 9 (9-help-status-contract): --help documents the cut-off, findings, and incomplete statuses
+  PASS --help exits 0 (exit 0)
+  PASS help names exit 75 as the cut-off status
+  PASS help distinguishes findings at exit 1
+  PASS help documents the incomplete sidecar value
+  PASS help names the worker-failure exit-2 cause
+
+TOTAL FAILED CHECKS: 0

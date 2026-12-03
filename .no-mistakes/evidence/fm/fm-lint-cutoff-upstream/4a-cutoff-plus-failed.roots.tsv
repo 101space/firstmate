@@ -1,0 +1,23 @@
+format	fm-lint-roots-v1
+meta	shellcheck_version	0.11.0
+meta	platform	Linux x86_64
+meta	image_os	unknown
+meta	image_version	unknown
+meta	mode	full
+meta	partition	all
+meta	jobs	1
+meta	bounds_enforced	0
+meta	bounds_request	opt-out
+meta	root_deadline_seconds	unbounded
+meta	root_kill_grace_seconds	unbounded
+meta	root_memory_limit_kib	unbounded
+meta	timing_mechanism	none
+begin	1	/tmp/fm-live.4UoNeZ/4a-cutoff-plus-failed/killed.sh	0	full	1796335924086
+end	1	/tmp/fm-live.4UoNeZ/4a-cutoff-plus-failed/killed.sh	0	full	1796335924086	1796335924099	13	137	cut-off	unavailable	1
+begin	2	/tmp/fm-live.4UoNeZ/4a-cutoff-plus-failed/broken.sh	1	full	1796335924108
+end	2	/tmp/fm-live.4UoNeZ/4a-cutoff-plus-failed/broken.sh	1	full	1796335924108	1796335924121	13	2	error:2	unavailable	1
+meta	roots_begun	2
+meta	roots_completed	2
+meta	roots_unfinished	0
+meta	shellcheck_sweep	cut-off
+meta	result_exit	75

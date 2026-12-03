@@ -1,0 +1,12 @@
+ok - a silent SIGKILL is reported as a cut-off sweep to retry, never as findings
+ok - the run status and summary separate a cut-off sweep from a findings verdict
+ok - a findings root does not mask a root that produced no verdict
+ok - a root whose worker died before its begin record is never a clean sweep
+ok - a cut-off summary counts and names every root that produced no verdict
+ok - a root whose worker died before its end record is never a clean sweep
+ok - per-root bounds are the default where enforceable, with one disclosed opt-out
+ok - FM_LINT_REQUIRE_BOUNDS refuses missing enforcement and proceeds when enforceable
+ok - explicit memory evidence outranks findings and signal reasons (modes: 0 1)
+ok - OOM words in a source excerpt or a root path never classify a root as memory
+ok - the roots sidecar and telemetry record the run's final exit status
+ok - the retained sidecar records each root's lifecycle with a mode, reason, and duration

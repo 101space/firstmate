@@ -1,0 +1,11 @@
+fm-lint.sh: ShellCheck 0.11.0 (pinned 0.11.0)
+fm-lint.sh: full ShellCheck extended analysis enabled
+fm-lint.sh: FM_LINT_REQUIRE_BOUNDS=0 opts out of per-root bounds; linting unbounded, so a runaway analysis can exhaust memory and be killed, and a killed root is reported as a cut-off sweep to retry rather than as findings.
+{run-worktree}/bin/fm-lint.sh: line 341: 3491979 Killed                     "$FM_LINT_SHELLCHECK" "$@" -- "$path" > "$root_out" 2> "$root_err"
+fm-lint: end /tmp/fm-live.4UoNeZ/3-mixed-cutoff-and-findings/killed.sh reason=cut-off rc=137 duration_ms=14 rss_kib=unavailable
+
+In /tmp/fm-live.4UoNeZ/3-mixed-cutoff-and-findings/findings.sh line 2:
+x=$1
+  ^-- SC2086 (info): Double quote to prevent globbing and word splitting.
+fm-lint: CUT OFF: /tmp/fm-live.4UoNeZ/3-mixed-cutoff-and-findings/killed.sh was killed (SIGKILL, exit 137); this root produced no lint verdict, so this is not a findings report and the lint run must be retried
+fm-lint.sh: sweep cut off: 1 of 2 root(s) produced no lint verdict (/tmp/fm-live.4UoNeZ/3-mixed-cutoff-and-findings/killed.sh); this is not a findings report, so the lint run must be retried.
