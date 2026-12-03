@@ -1,0 +1,103 @@
+NOTE: the SIGKILL scenarios (S2, S2b, S3) live in live-lint-sigkill.log; an earlier, faulty kill harness in this file was removed.
+
+===== S0 real ShellCheck + wrapper sanity (real shellcheck reports SC2086) =====
+
+In /tmp/fm-lint-live.UG6nMq/roots/findings.sh line 2:
+x=$1
+^-- SC2034 (warning): x appears unused. Verify use (or export if used externally).
+
+For more information:
+  https://www.shellcheck.net/wiki/SC2034 -- x appears unused. Verify use (or ...
+real-shellcheck-exit=1
+
+===== S1 findings-only sweep is a completed lint verdict (exit 1) =====
+fm-lint.sh: ShellCheck 0.11.0 (pinned 0.11.0)
+fm-lint.sh: full ShellCheck extended analysis enabled
+fm-lint.sh: per-root bounds enforced (default): 1200s deadline, 12582912 KiB address space per root
+
+In /tmp/fm-lint-live.UG6nMq/roots/findings.sh line 2:
+x=$1
+^-- SC2034 (warning): x appears unused. Verify use (or export if used externally).
+
+For more information:
+  https://www.shellcheck.net/wiki/SC2034 -- x appears unused. Verify use (or ...
+fm-lint.sh: sweep complete: findings in 1 of 1 root(s); this is a lint verdict, not a cut-off.
+exit=1
+--- sidecar ---
+meta	bounds_enforced	1
+meta	bounds_request	default
+meta	root_deadline_seconds	1200
+meta	root_memory_limit_kib	12582912
+meta	shellcheck_sweep	findings
+meta	result_exit	1
+
+===== S4 default posture on this host: bounds enforced and disclosed =====
+fm-lint.sh: ShellCheck 0.11.0 (pinned 0.11.0)
+fm-lint.sh: full ShellCheck extended analysis enabled
+fm-lint.sh: per-root bounds enforced (default): 1200s deadline, 12582912 KiB address space per root
+exit=0
+--- sidecar ---
+meta	bounds_enforced	1
+meta	bounds_request	default
+meta	root_deadline_seconds	1200
+meta	root_kill_grace_seconds	5
+meta	root_memory_limit_kib	12582912
+
+===== S5 default posture where bounds are unenforceable: plain unbounded disclosure, still lints =====
+fm-lint.sh: ShellCheck 0.11.0 (pinned 0.11.0)
+fm-lint.sh: full ShellCheck extended analysis enabled
+fm-lint.sh: per-root bounds are not enforceable on this host (bin/fm-timeout-lib.sh is missing beside fm-lint.sh, so no watchdog is available); linting unbounded, so a runaway analysis can exhaust memory and be killed, and a killed root is reported as a cut-off sweep to retry rather than as findings.
+
+In /tmp/fm-lint-live.UG6nMq/roots/findings.sh line 2:
+x=$1
+^-- SC2034 (warning): x appears unused. Verify use (or export if used externally).
+
+For more information:
+  https://www.shellcheck.net/wiki/SC2034 -- x appears unused. Verify use (or ...
+fm-lint.sh: sweep complete: findings in 1 of 1 root(s); this is a lint verdict, not a cut-off.
+exit=1
+--- sidecar ---
+meta	bounds_enforced	0
+meta	bounds_request	default
+
+===== S6 the one explicit opt-out FM_LINT_REQUIRE_BOUNDS=0 =====
+fm-lint.sh: ShellCheck 0.11.0 (pinned 0.11.0)
+fm-lint.sh: full ShellCheck extended analysis enabled
+fm-lint.sh: FM_LINT_REQUIRE_BOUNDS=0 opts out of per-root bounds; linting unbounded, so a runaway analysis can exhaust memory and be killed, and a killed root is reported as a cut-off sweep to retry rather than as findings.
+exit=0
+--- sidecar ---
+meta	bounds_enforced	0
+meta	bounds_request	opt-out
+
+===== S7 required bounds with no enforceable envelope refuses (exit 2) and lints nothing =====
+fm-lint.sh: ShellCheck 0.11.0 (pinned 0.11.0)
+fm-lint.sh: full ShellCheck extended analysis enabled
+fm-lint.sh: bounds required but bin/fm-timeout-lib.sh is missing beside fm-lint.sh, so no watchdog is available.
+fm-lint.sh: refusing to lint uncapped under FM_LINT_REQUIRE_BOUNDS=1.
+exit=2
+telemetry-written=no
+
+===== S8 an invalid bounds value is refused with the accepted values (exit 2) =====
+fm-lint.sh: ShellCheck 0.11.0 (pinned 0.11.0)
+fm-lint.sh: full ShellCheck extended analysis enabled
+fm-lint.sh: FM_LINT_REQUIRE_BOUNDS must be 1 (require per-root bounds), 0 (lint unbounded), or unset (the default: bound where enforceable), got maybe.
+exit=2
+
+===== S9 sharding stays intact: --partition 1of2 and 2of2 are disjoint and complete =====
+--- 1of2 ---
+bin/fm-afk-start.sh
+bin/fm-agy-rewake.sh
+bin/fm-agy-trust.sh
+bin/fm-approval-failover.sh
+bin/fm-arm-pretool-check.sh
+--- 2of2 ---
+bin/fm-account-quota-lib.sh
+bin/fm-afk-contract.sh
+bin/fm-afk-launch.sh
+bin/fm-afk-return.sh
+bin/fm-agent-process-lib.sh
+--- full inventory line count ---
+625
+--- per-partition counts ---
+1of2: 313
+2of2: 312

@@ -1,0 +1,63 @@
+
+===== harness check: the kill harness really SIGKILLs shellcheck (expect 137) =====
+/tmp/fm-lint-kill.UbT1eF/killerbin/shellcheck: line 10: 1278893 Killed                     "~/.local/bin/shellcheck" "$@"
+oomsim: SIGKILLed real shellcheck pid 1278893 analysing /tmp/fm-lint-kill.UbT1eF/roots/killed.sh (propagated rc=137)
+harness-exit=137
+
+===== S2 SIGKILLed root is a cut-off sweep, never findings (expect exit 75) =====
+fm-lint.sh: ShellCheck 0.11.0 (pinned 0.11.0)
+fm-lint.sh: full ShellCheck extended analysis enabled
+fm-lint.sh: per-root bounds enforced (default): 1200s deadline, 12582912 KiB address space per root
+fm-lint: end /tmp/fm-lint-kill.UbT1eF/roots/killed.sh reason=cut-off rc=137 duration_ms=77 rss_kib=unavailable
+/tmp/fm-lint-kill.UbT1eF/killerbin/shellcheck: line 10: 1280234 Killed                     "~/.local/bin/shellcheck" "$@"
+oomsim: SIGKILLed real shellcheck pid 1280234 analysing /tmp/fm-lint-kill.UbT1eF/roots/killed.sh (propagated rc=137)
+fm-lint: CUT OFF: /tmp/fm-lint-kill.UbT1eF/roots/killed.sh was killed (SIGKILL, exit 137) before producing a lint verdict; this root was not checked, so this is not a findings report and the lint run must be retried
+fm-lint.sh: sweep cut off: 1 of 2 root(s) produced no lint verdict (/tmp/fm-lint-kill.UbT1eF/roots/killed.sh); those roots were never checked, so this is not a findings report and the lint run must be retried.
+exit=75
+--- sidecar ---
+meta	bounds_enforced	1
+meta	bounds_request	default
+end	1	/tmp/fm-lint-kill.UbT1eF/roots/clean.sh	0	full	1796307321346	1796307321420	74	0	ok	unavailable	1
+end	2	/tmp/fm-lint-kill.UbT1eF/roots/killed.sh	1	full	1796307321429	1796307321506	77	137	cut-off	unavailable	1
+meta	shellcheck_sweep	cut-off
+meta	result_exit	75
+
+===== S2b same kill in the unbounded opt-out posture (expect exit 75) =====
+fm-lint.sh: ShellCheck 0.11.0 (pinned 0.11.0)
+fm-lint.sh: full ShellCheck extended analysis enabled
+fm-lint.sh: FM_LINT_REQUIRE_BOUNDS=0 opts out of per-root bounds; linting unbounded, so a runaway analysis can exhaust memory and be killed, and a killed root is reported as a cut-off sweep to retry rather than as findings.
+fm-lint: end /tmp/fm-lint-kill.UbT1eF/roots/killed.sh reason=cut-off rc=137 duration_ms=13 rss_kib=unavailable
+/tmp/fm-lint-kill.UbT1eF/killerbin/shellcheck: line 10: 1280465 Killed                     "~/.local/bin/shellcheck" "$@"
+oomsim: SIGKILLed real shellcheck pid 1280465 analysing /tmp/fm-lint-kill.UbT1eF/roots/killed.sh (propagated rc=137)
+fm-lint: CUT OFF: /tmp/fm-lint-kill.UbT1eF/roots/killed.sh was killed (SIGKILL, exit 137) before producing a lint verdict; this root was not checked, so this is not a findings report and the lint run must be retried
+fm-lint.sh: sweep cut off: 1 of 2 root(s) produced no lint verdict (/tmp/fm-lint-kill.UbT1eF/roots/killed.sh); those roots were never checked, so this is not a findings report and the lint run must be retried.
+exit=75
+--- sidecar ---
+meta	bounds_enforced	0
+end	1	/tmp/fm-lint-kill.UbT1eF/roots/clean.sh	0	full	1796307321659	1796307321672	13	0	ok	unavailable	1
+end	2	/tmp/fm-lint-kill.UbT1eF/roots/killed.sh	1	full	1796307321681	1796307321694	13	137	cut-off	unavailable	1
+meta	shellcheck_sweep	cut-off
+meta	result_exit	75
+
+===== S3 mixed findings + killed root stays a cut-off sweep (expect exit 75, finding still shown) =====
+fm-lint.sh: ShellCheck 0.11.0 (pinned 0.11.0)
+fm-lint.sh: full ShellCheck extended analysis enabled
+fm-lint.sh: per-root bounds enforced (default): 1200s deadline, 12582912 KiB address space per root
+fm-lint: end /tmp/fm-lint-kill.UbT1eF/roots/killed.sh reason=cut-off rc=137 duration_ms=77 rss_kib=unavailable
+/tmp/fm-lint-kill.UbT1eF/killerbin/shellcheck: line 10: 1282515 Killed                     "~/.local/bin/shellcheck" "$@"
+oomsim: SIGKILLed real shellcheck pid 1282515 analysing /tmp/fm-lint-kill.UbT1eF/roots/killed.sh (propagated rc=137)
+fm-lint: CUT OFF: /tmp/fm-lint-kill.UbT1eF/roots/killed.sh was killed (SIGKILL, exit 137) before producing a lint verdict; this root was not checked, so this is not a findings report and the lint run must be retried
+
+In /tmp/fm-lint-kill.UbT1eF/roots/findings.sh line 2:
+x=$1
+^-- SC2034 (warning): x appears unused. Verify use (or export if used externally).
+
+For more information:
+  https://www.shellcheck.net/wiki/SC2034 -- x appears unused. Verify use (or ...
+fm-lint.sh: sweep cut off: 1 of 2 root(s) produced no lint verdict (/tmp/fm-lint-kill.UbT1eF/roots/killed.sh); those roots were never checked, so this is not a findings report and the lint run must be retried.
+exit=75
+--- sidecar ---
+end	2	/tmp/fm-lint-kill.UbT1eF/roots/killed.sh	0	full	1796307323975	1796307324052	77	137	cut-off	unavailable	1
+end	1	/tmp/fm-lint-kill.UbT1eF/roots/findings.sh	1	full	1796307324062	1796307324140	78	1	findings	unavailable	1
+meta	shellcheck_sweep	cut-off
+meta	result_exit	75
