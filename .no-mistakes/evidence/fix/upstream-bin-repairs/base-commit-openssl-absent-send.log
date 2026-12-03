@@ -1,0 +1,7 @@
+== scenario F-repair1: base commit 46b4651, PATH without openssl (shasum present)
+fm-gate-refuse: gate agent lifecycle permitted only against lab home /tmp/fm-lab.eEZakc
+/tmp/fm-oldbin.sEEOPt/bin/fm-pending-reply-lib.sh: line 180: raw: unbound variable
+error: failed to create parent pending-reply expectation for domain
+exit=1
+pending-replies: 
+inbox records: none
