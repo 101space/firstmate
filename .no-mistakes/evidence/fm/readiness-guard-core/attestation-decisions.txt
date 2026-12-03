@@ -1,0 +1,10 @@
+live PR head: 1547a29f0000000000000000000000000000abcd
+
+body attests the live head                     rc=0 outcome=bound      detail=the pipeline record in this pull request body attests head 1547a29f0000000000000000000000000000abcd
+body attests an older head (incident)          rc=1 outcome=refused    detail=the pipeline record attests 42b4927e0000000000000000000000000000efff, not the pull request head 1547a29f0000000000000000000000000000abcd
+body has no attestation                        rc=2 outcome=unverified detail=the pull request body carries no pipeline attestation head, so head 1547a29f0000000000000000000000000000abcd is unbound
+live head unreadable                           rc=2 outcome=unverified detail=the pull request head could not be read, so no pipeline record can be bound to it
+prose quotes live head, record stale           rc=1 outcome=refused    detail=the pipeline record attests 42b4927e0000000000000000000000000000efff, not the pull request head 1547a29f0000000000000000000000000000abcd
+close before marker, no close after            rc=2 outcome=unverified detail=the pull request body carries no pipeline attestation head, so head 1547a29f0000000000000000000000000000abcd is unbound
+unterminated record                            rc=2 outcome=unverified detail=the pull request body carries no pipeline attestation head, so head 1547a29f0000000000000000000000000000abcd is unbound
+two records, first one decides                 rc=1 outcome=refused    detail=the pipeline record attests 42b4927e0000000000000000000000000000efff, not the pull request head 1547a29f0000000000000000000000000000abcd

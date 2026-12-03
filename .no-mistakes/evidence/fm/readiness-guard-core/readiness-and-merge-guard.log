@@ -1,0 +1,9 @@
+ok - fm-pr-merge refuses a pipeline record stamped for a head the pull request has left
+ok - unverified is never merged, attended or away
+ok - the merge preflight refuses a body that stops attesting the head after registration
+ok - a pr=manual lane with an unverified body is still reported ready and merges
+ok - a record with no PR-text binding falls back to the project's registered pr=manual
+ok - a lane bound pr=auto stays guarded after its project is re-registered pr=manual
+ok - a record with no mode= line is guarded by its body attestation like a new lane
+ok - a pipeline-managed lane refuses the branch update before touching the branch
+ok - fm-pr-merge updates a green behind branch and merges only after the new head is green
