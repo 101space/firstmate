@@ -1,0 +1,13 @@
+fm-lint.sh: ShellCheck 0.11.0 (pinned 0.11.0)
+fm-lint.sh: full ShellCheck extended analysis enabled
+
+In /tmp/fmlint-live.EPS8FN/fixtures/findings.sh line 3:
+rm $cmd
+   ^--^ SC2086 (info): Double quote to prevent globbing and word splitting.
+
+Did you mean:
+rm "$cmd"
+
+For more information:
+  https://www.shellcheck.net/wiki/SC2086 -- Double quote to prevent globbing ...
+fm-lint.sh: sweep complete: findings in 1 of 1 root(s); this is a lint verdict, not a cut-off.

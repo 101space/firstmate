@@ -1,0 +1,14 @@
+fm-lint.sh: ShellCheck 0.11.0 (pinned 0.11.0)
+fm-lint.sh: full ShellCheck extended analysis enabled
+bin/fm-lint.sh: line 1: 2595636 Killed                     fm_lint_run_worker "$1"
+
+In /tmp/fmlint-live.EPS8FN/fixtures/findings.sh line 3:
+rm $cmd
+   ^--^ SC2086 (info): Double quote to prevent globbing and word splitting.
+
+Did you mean:
+rm "$cmd"
+
+For more information:
+  https://www.shellcheck.net/wiki/SC2086 -- Double quote to prevent globbing ...
+fm-lint.sh: worker produced no result for shard 1.

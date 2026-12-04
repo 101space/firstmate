@@ -1,0 +1,22 @@
+format	fm-lint-roots-v1
+meta	shellcheck_version	0.11.0
+meta	platform	Linux x86_64
+meta	image_os	unknown
+meta	image_version	unknown
+meta	mode	full
+meta	partition	all
+meta	jobs	1
+meta	bounds_enforced	0
+meta	root_deadline_seconds	unbounded
+meta	root_kill_grace_seconds	unbounded
+meta	root_memory_limit_kib	unbounded
+meta	timing_mechanism	none
+begin	2	/tmp/fmlint-live.EPS8FN/fixtures/slowkilled.sh	0	full	1796345356710
+end	2	/tmp/fmlint-live.EPS8FN/fixtures/slowkilled.sh	0	full	1796345356710	1796345356735	25	137	cut-off	unavailable	1
+begin	1	/tmp/fmlint-live.EPS8FN/fixtures/clean.sh	1	full	1796345356746
+end	1	/tmp/fmlint-live.EPS8FN/fixtures/clean.sh	1	full	1796345356746	1796345356761	15	0	ok	unavailable	1
+meta	roots_begun	2
+meta	roots_completed	2
+meta	roots_unfinished	0
+meta	shellcheck_sweep	cut-off
+meta	result_exit	75

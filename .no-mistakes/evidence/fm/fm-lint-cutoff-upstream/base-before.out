@@ -1,0 +1,4 @@
+fm-lint.sh: ShellCheck 0.11.0 (pinned 0.11.0)
+fm-lint.sh: full ShellCheck extended analysis enabled
+/tmp/fmlint-live.EPS8FN/basebin/fm-lint.sh: line 272: 2597342 Killed                     "$FM_LINT_SHELLCHECK" "$@" -- "$path" > "$root_out" 2> "$root_err"
+fm-lint: end /tmp/fmlint-live.EPS8FN/fixtures/slowkilled.sh reason=signal:KILL rc=137 duration_ms=21 rss_kib=unavailable
