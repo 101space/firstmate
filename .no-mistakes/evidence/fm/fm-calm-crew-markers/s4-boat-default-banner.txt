@@ -1,0 +1,3 @@
+# s4-boat-default-screen.txt
+# '>' markers: 0
+(no spaceship banner row on screen)

@@ -1,0 +1,46 @@
+Live validation: idle presence markers on the Firstmate Calm spaceship banner
+=============================================================================
+Product driven: the real `pi` 1.7.0 TUI (installed at ~/.pi/agent/bin/pi)
+loading the change's extension from the run worktree:
+  -e <worktree>/.pi/extensions/fm-calm.ts
+Each run used an isolated throwaway lab: private FM_HOME (config/calm=on), private
+--agent-dir, --no-session, --tui-mode regular, a fresh git project dir, and a
+pseudo-terminal with a 120x40 grid (TIOCSWINSZ set before the TUI read it, master
+drained continuously, ANSI interpreted into a terminal grid).
+
+Scenario results ('>' counted on the rendered row; all runs below are captured in
+the *-screen.txt / *-banner.txt files in this directory):
+
+S1 two armed busy workers (alpha, bravo: state=busy, gen matches state/<id>.busy-gen)
+   -> idle row ends with ">. >" : exactly 2 marks, right-aligned. PASS
+
+S2 home with nothing running (empty state dir)
+   -> no '>' on screen; the plain two-row resting pose with the (|) saucer and |^| hull. PASS
+
+S3 adversarial record mix: 2 armed busy (alpha, bravo) plus idle, unknown, an
+   unrecognised state token (parked), a missing-ts record, a record with an unknown
+   extra field, a two-line record, a gen-mismatched record, a record with no armed
+   gen sidecar, a directory named <id>.busy-state, and a non-record .txt file.
+   -> exactly 2 marks (the two armed busy workers); every other record drew none. PASS
+
+S4 opt-in: records present but config/calm-ship not set (default boat)
+   -> no spaceship banner row and no '>' marks anywhere on screen. PASS
+
+S5 slow refresh, not per frame: one armed busy worker at launch; a second armed busy
+   record is written 6s after launch.
+   -> t=8s: 1 mark; t=11s: still 1 mark; t=20s: 2 marks. The new worker appears only
+      on the ~11s slow tick, with no per-frame filesystem reads. PASS
+
+S6 idle-only: /calm-boat-e2e starts a 90s run in the same lab with two armed busy
+   workers; snapshot during the run, then Escape, then snapshot after settle.
+   -> working: single-row warp "=( * )" with 0 marks; settled: two-row resting pose
+      with 2 marks again. PASS
+
+Focused automated suite (targeted, not the full repo suite):
+  FM_PI_PACKAGE_DIR=<lab-local package layout> bash tests/fm-calm-pi-extension.test.sh
+  -> all runnable checks pass, including the spaceship test that exercises the marker
+     band, the busy-state reader, the install/slow-tick refresh, and the extension
+     wiring. Only tmux- and standalone-Calm-dependent cases skip on this host (no tmux).
+     This host's global npm @earendil-works/pi-coding-agent symlink points at a removed
+     release (1.3.0), so the lab-local package layout was pointed at the installed 1.7.0
+     release to run the node-based checks; no product or test code was changed.
