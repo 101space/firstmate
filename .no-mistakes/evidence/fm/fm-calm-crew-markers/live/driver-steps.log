@@ -1,0 +1,15 @@
+12:31:51 snapshot 01-idle-two-busy-workers.txt marker_lines=['.  . (|) .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  . >. >']
+    BANNER '.  . (|) .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  . >. >'
+    BANNER '0.0%/4.1k (auto)                                                                                              (lab) slow'
+12:32:05 snapshot 02-idle-after-live-record-added.txt marker_lines=['.  .  .  .  . (|) .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  . >. >. >']
+    BANNER '.  .  .  .  . (|) .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  . >. >. >'
+    BANNER '0.0%/4.1k (auto)                                                                                              (lab) slow'
+12:32:09 snapshot 03-working-warp.txt marker_lines=[]
+    BANNER '.- -.- -.- -.- -.-=( * ).- -.- -.- -.- -.- -.- -.- -.- -.- -.- -.- -.- -.- -.- -.- -.- -.- -.- -.- -.- -.- -.- -.- -.- -'
+    BANNER '46.3%/4.1k (auto)                                                                                             (lab) slow'
+12:32:21 snapshot 04-idle-after-settle.txt marker_lines=['.  .  .  .  .  .  .  .  .  . (|) .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  . >. >. >']
+    BANNER '.  .  .  .  .  .  .  .  .  . (|) .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  . >. >. >'
+    BANNER '46.4%/4.1k (auto)                                                                                             (lab) slow'
+12:32:35 snapshot 05-idle-after-gen-mismatch.txt marker_lines=['.  .  .  .  .  .  .  .  .  .  .  .  . (|) .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  . >. >']
+    BANNER '.  .  .  .  .  .  .  .  .  .  .  .  . (|) .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  . >. >'
+    BANNER '46.4%/4.1k (auto)                                                                                             (lab) slow'

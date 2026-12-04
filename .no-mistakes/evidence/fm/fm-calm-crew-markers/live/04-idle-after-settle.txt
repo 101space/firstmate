@@ -1,0 +1,32 @@
+
+ ▀▀█  v1.7.0
+ █▀ █ escape interrupt · ctrl+c/ctrl+d clear/exit · / commands · ! bash · ctrl+o more
+ Press ctrl+o to show full startup help and loaded resources.
+
+ Pi can explain its own features and look up its docs. Ask it how to use or extend Pi.
+
+[Extensions]
+  fm-calm.ts, lab-model.ts
+
+
+ say hi
+
+
+ lab reply
+
+
+
+
+
+
+
+
+
+
+.  .  .  .  .  .  .  .  .  . (|) .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  . >. >. >
+.*. .*. .*. .*. .*. .*. .*. .|^|.*. .*. .*. .*. .*. .*. .*. .*. .*. .*. .*. .*. .*. .*. .*. .*. .*. .*. .*. .*. .*. .*.
+────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+
+────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+/tmp/fm-lab.HWsxcK/project
+46.4%/4.1k (auto)                                                                                             (lab) slow
