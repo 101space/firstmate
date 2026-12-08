@@ -1,0 +1,26 @@
+=== S3: a foreign holder publishes pr_text=manual under the lock; reader must keep it ===
+rc=0
+binding=manual
+elapsed=0s
+record: pr_text=manual 
+binding-lines: 1
+lock-after: released
+
+=== S4: a live foreign holder never releases; the read proceeds unlocked within its bound ===
+reader-exit=0
+rc=0
+binding=manual
+elapsed=10s
+record: pr_text=manual 
+binding-lines: 1
+foreign-lock-still-held: yes
+lock-after-release: released
+
+=== S5: no caller lock; helper acquires and must release its own lock ===
+rc=0
+binding=manual
+elapsed=0s
+record: pr_text=manual 
+binding-lines: 1
+lock-after: released
+second-acquire=ok

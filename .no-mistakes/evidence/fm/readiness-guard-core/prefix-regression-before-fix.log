@@ -1,0 +1,2 @@
+1..1
+not ok - github-pr-latch-reentrant: a lock this process already holds was not reused: : expected exit 0, got 124

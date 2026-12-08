@@ -1,0 +1,21 @@
+1..7
+registration-rc=0
+record: pr_text=manual 
+binding-lines: 1
+merge-poll: armed
+stderr: ●━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+●  WATCHER DOWN - SUPERVISION IS OFF
+●  1 task(s) in flight, but no watcher has a fresh beacon (last beat: never, grace 300s).
+●  Trust the emitted supervision protocol for this harness; do not use shell & for watcher repair.
+●  This is a supervision warning only; the guarded operation WILL still run.
+●  repair a missing or failed watcher cycle with the Pi tool fm_watch_arm_pi, or restart Pi with -e {run-worktree}/.pi/extensions/fm-primary-turnend-guard.ts -e {run-worktree}/.pi/extensions/fm-primary-pi-watch.ts if the extensions are not loaded.
+●━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+verified: https://github.com/example/repo/pull/50 is open and mergeable, with every unwaived required check reported and every unwaived check green at head 1212121212121212121212121212121212121212
+ok - a relaunch's published manual binding exempts a racing registration from the stale-stamp guard
+ok - a legacy record's brief keeps its lane guarded after the registry says pr=manual
+ok - a legacy record with an unreadable brief resolves from the registry and then latches it
+ok - a lane bound pr=auto stays guarded after its project is re-registered pr=manual
+ok - a relaunch's binding survives a resolving reader and a registration
+ok - a lock the binding helper's caller already holds is reused as-is
+ok - a record with no mode= line is guarded by its body attestation like a new lane
+FM_TEST_COMPLETE
