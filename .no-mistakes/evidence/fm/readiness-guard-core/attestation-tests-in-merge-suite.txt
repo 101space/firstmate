@@ -1,0 +1,14 @@
+ok - a pipeline-managed lane updates a behind branch when the guard switch is absent
+ok - a stamped pipeline-managed lane refuses the branch update without the guard switch
+ok - fm-pr-merge names a landed state hiding behind a failed GitHub merge command
+ok - fm-pr-merge updates behind branches only with explicit opt-in after all guards pass
+ok - fm-pr-merge retains --expected-head before and after a consented behind-branch update
+ok - fm-pr-merge updates a green behind branch and merges only after the new head is green
+ok - fm-pr-merge refuses a pipeline record stamped for a head the pull request has left
+ok - unverified is never merged, attended or away, in a home that opted into the guard
+ok - an unverified body merges without the guard switch, while a stale stamp still refuses
+ok - the merge preflight refuses a body that stops attesting the head after registration
+ok - a pr=manual lane with an unverified body is still reported ready and merges
+ok - a legacy record's brief keeps its lane guarded after the registry says pr=manual
+ok - a lane bound pr=auto stays guarded after its project is re-registered pr=manual
+ok - a record with no mode= line is guarded by its body attestation like a new lane
