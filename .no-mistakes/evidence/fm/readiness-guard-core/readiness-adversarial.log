@@ -1,0 +1,5 @@
+=== adversarial readiness drives against the real bin/fm-pr-check.sh (live head= bbbb..., record in body varied) ===
+ADVERSARIAL 1 (prose names live head, record names stale) exit=1
+error: the pipeline record in the body of https://github.com/example/repo/pull/9002 does not attest the head it holds (bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb), so this pull request cannot pass its repository's own check: the pipeline record attests aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa, not the pull request head bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb
+ADVERSARIAL 2 (two records, first names live) exit=0
+armed: state/task-x1.check.sh

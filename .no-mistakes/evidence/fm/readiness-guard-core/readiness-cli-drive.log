@@ -1,0 +1,47 @@
+
+=== STEP 1: pipeline run stamped the live head A - lane should read ready ===
+live head served: aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa
+attestation in body: aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa
+●━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+●  WATCHER DOWN - SUPERVISION IS OFF
+●  1 task(s) in flight, but no watcher has a fresh beacon (last beat: never, grace 300s).
+●  Trust the emitted supervision protocol for this harness; do not use shell & for watcher repair.
+●  This is a supervision warning only; the guarded operation WILL still run.
+●  repair a missing or failed watcher cycle with the Pi tool fm_watch_arm_pi, or restart Pi with -e {run-worktree}/.pi/extensions/fm-primary-turnend-guard.ts -e {run-worktree}/.pi/extensions/fm-primary-pi-watch.ts if the extensions are not loaded.
+●━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+armed: state/task-x1.check.sh
+exit=0
+recorded pr=https://github.com/example/repo/pull/9001 pr_head=aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa
+merge poll armed: yes
+
+=== STEP 2: a hand-pushed commit moves the live head to B, body still attests A ===
+
+=== STEP 2: stale stamp after a hand push - lane must refuse ===
+live head served: bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb
+attestation in body: aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa
+WARNING: watcher still down (same stale episode; last beat: never, grace 300s) - full banner already printed this episode.
+error: the pipeline record in the body of https://github.com/example/repo/pull/9001 does not attest the head it holds (bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb), so this pull request cannot pass its repository's own check: the pipeline record attests aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa, not the pull request head bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb
+exit=1
+recorded pr=https://github.com/example/repo/pull/9001 pr_head=aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa
+merge poll armed: yes
+
+=== STEP 3: the pipeline re-runs and re-stamps the body at B ===
+
+=== STEP 3: re-stamped body at live head B - lane should read ready again ===
+live head served: bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb
+attestation in body: bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb
+WARNING: watcher still down (same stale episode; last beat: never, grace 300s) - full banner already printed this episode.
+armed: state/task-x1.check.sh
+exit=0
+recorded pr=https://github.com/example/repo/pull/9001 pr_head=bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb
+merge poll armed: yes
+
+=== forge calls this drive made ===
+pr view https://github.com/example/repo/pull/9001 --json isDraft
+pr view https://github.com/example/repo/pull/9001 --json headRefOid,body -q .headRefOid, .body
+pr view https://github.com/example/repo/pull/9001 --json isDraft
+pr view https://github.com/example/repo/pull/9001 --json headRefOid,body -q .headRefOid, .body
+pr view https://github.com/example/repo/pull/9001 --json isDraft
+pr view https://github.com/example/repo/pull/9001 --json headRefOid,body -q .headRefOid, .body
+
+case dir: /tmp/fm-live-drive/case.gMB19T
