@@ -1,0 +1,25 @@
+== M1: a body stamped for an earlier head refuses the merge in an unopted home ==
+PASS M1: merge refused
+PASS M1: refusal names the mismatch
+PASS M1: refusal names the attested commit
+PASS M1: refusal names the live head
+PASS M1: no forge merge command
+== M2: the same body with NO attestation merges in an unopted home (backward compat) ==
+PASS M2: merge proceeded
+PASS M2: forge merge ran
+PASS M2: merge bound the live head
+== M3: that unbound body refuses once the home opts in ==
+PASS M3: merge refused
+PASS M3: refusal reports the unbound head
+PASS M3: no forge merge command
+== M4: a pr=manual lane is exempt even in an opted-in home with no attestation ==
+PASS M4: the manual lane merged
+PASS M4: forge merge ran
+== M5: a behind lane whose body attests its live head refuses the branch update ==
+PASS M5: branch update refused
+PASS M5: refusal explains why
+PASS M5: the branch was never touched
+== M6 (adversarial): --attended-override does not buy a stale stamp a merge ==
+PASS M6: still refused
+PASS M6: no forge merge command
+merge-driver: failures=0

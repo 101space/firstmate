@@ -1,0 +1,6 @@
+1..4
+ok - a pr=manual lane with an unverified body is still reported ready and merges
+ok - a relaunch's binding survives a resolving reader and a registration
+ok - a lock the binding helper's caller already holds is reused as-is
+ok - a lane bound pr=auto stays guarded after its project is re-registered pr=manual
+FM_TEST_COMPLETE

@@ -1,0 +1,19 @@
+== S1: a body stamped for an earlier head refuses readiness in an unopted home ==
+PASS S1: registration refused (rc=1)
+PASS S1: refusal names the stale stamp
+PASS S1: no pr= recorded and no poll armed
+== S2: no attestation at all registers as before in an unopted home ==
+PASS S2: registration proceeded (rc=0)
+PASS S2: pr= recorded
+PASS S2: merge poll armed
+== S3: the same unopted-in body refuses once the home opts in ==
+PASS S3: opted-in home refused (rc=1)
+PASS S3: refusal reports an unbound readiness
+PASS S3: no pr= recorded and no poll armed
+== S4 (adversarial): prose quoting the live head does not rescue a stale stamp ==
+PASS S4: refused despite the decoy prose (rc=1)
+PASS S4: nothing recorded
+== S5 (sanity): a body attesting the live head registers ready ==
+PASS S5: bound lane registered (rc=0)
+PASS S5: pr= recorded
+readiness-driver: failures=0
