@@ -1,0 +1,43 @@
+=== scenario 4: worker followed rule 9 (note line before ready done line)
+--- fixture-a.status
+working [at=1]: implementing
+note [at=2]: gates not run: stock Bash 3.2 -n sweep
+done [at=3]: PR https://github.com/o/r/pull/7 checks green
+--- fixture-a.meta (recorded by the real scan)
+kind=ship
+mode=no-mistakes
+window=fm-fixture-a
+worktree=/tmp/fm-lab.UpdqCT/scan.dc3W6v/wt
+project=/tmp/fm-lab.UpdqCT/scan.dc3W6v/project
+pr=https://github.com/o/r/pull/7
+--- armed artifacts
+fixture-a.check.sh
+fixture-a.meta
+fixture-a.pr-poll
+fixture-a.pr-poll-registration
+fixture-a.status
+--- registration record
+fm-pr-poll-registration-v2
+fixture-a
+github
+https://github.com/o/r/pull/7
+github.com
+o/r
+7
+22e35a6f1568c568c808d469fd614ca2fdb11f113b1eee7b163627bd8be8958a
+b0eb950a1c78cae6d00bef4a35b5247428e4524ad42aad20b5909b9bb36df2e6
+2096:33571516
+2096:33571517
+
+=== scenario 5 (adversarial): old prose-on-the-done-line shape
+--- fixture-b.status
+done [at=3]: PR https://github.com/o/r/pull/8 checks green - stock Bash 3.2 -n sweep did not run
+--- fixture-b.meta (scan left it unrecorded)
+kind=ship
+mode=no-mistakes
+window=fm-fixture-b
+worktree=/tmp/fm-lab.UpdqCT/scan.dc3W6v/wt
+project=/tmp/fm-lab.UpdqCT/scan.dc3W6v/project
+--- fixture-b artifacts (no poll armed)
+fixture-b.meta
+fixture-b.status

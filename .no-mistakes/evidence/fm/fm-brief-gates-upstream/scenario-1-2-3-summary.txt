@@ -1,0 +1,12 @@
+=== scenario 1: ship brief (3 modes) carries rule 9 ===
+no-mistakes  rule9=1 note_line=1
+direct-PR    rule9=1 note_line=1
+local-only   rule9=1 note_line=1
+
+=== scenario 2: scout brief stays ship-only ===
+scout        rule9=0
+scout rule block ends at rule 8 (see scenario-1-2-brief-rules.txt)
+
+=== scenario 3: promoted scout->ship worker ===
+31:9. Verify with the repository's own gates, not a proxy: before you report ready, run th
+37:   `note [at=<epoch>]: gates not run: <name>` to the status file immediately before you

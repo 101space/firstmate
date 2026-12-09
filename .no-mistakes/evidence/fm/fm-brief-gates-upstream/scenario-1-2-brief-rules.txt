@@ -1,0 +1,38 @@
+### ship brief (mode=no-mistakes): rules 8-9 as delivered
+8. Never start a shell command with `cd`, and never run a search whose path depends on the current directory.
+   Use absolute paths, `git -C <abs>`, or a `( cd <abs> && ... )` subshell.
+   Pass this rule to every sub-agent you launch.
+9. Verify with the repository's own gates, not a proxy: before you report ready, run the
+   repository's own required checks locally where the tooling exists - its full test suite,
+   its lint or parse sweep, and any strict-shell compatibility sweep the repository itself
+   runs (for example a stock Bash 3.2 `-n` pass over test files). Never conclude that a gate
+   passed because your shell, your platform, or a reimplementation of the check succeeded.
+   If a gate genuinely cannot run in this worktree, append
+   `note [at=<epoch>]: gates not run: <name>` to the status file immediately before your
+   done line, and keep the done line itself in its exact ready shape. Any test that asserts
+   something is absent must first assert the absence precondition, so a leftover artifact
+   cannot make it pass for the wrong reason.
+
+
+### rule numbering in ship brief
+22:1. First action: create your branch: `git checkout -b fm/live-gates
+23:2. Run `no-mistakes doctor`; if it reports the repo is not initiali
+26:1. Never push to the default branch. Never merge a PR.
+27:2. Keep project edits inside this worktree; keep proof and scratch 
+30:3. Use gh-axi for GitHub operations and chrome-devtools-axi for bro
+31:4. Report status by appending one line:
+53:5. If you hit the same obstacle twice, append `blocked [at=<epoch>]
+54:6. If a decision belongs above the implementation worker (product c
+61:7. Never administer infrastructure that every lane shares. Two thin
+83:8. Never start a shell command with `cd`, and never run a search wh
+86:9. Verify with the repository's own gates, not a proxy: before you 
+
+### scout brief rule numbering (no rule 9)
+22:1. Never push to any remote and never open a PR.
+23:2. Stay inside this worktree; outside it, write only the report and
+24:3. Use gh-axi for GitHub operations and chrome-devtools-axi for bro
+25:4. Report status by appending one line:
+44:5. If you hit the same obstacle twice, append `blocked [at=<epoch>]
+45:6. If a decision belongs to a human (product choices, destructive a
+49:7. Never administer infrastructure that every lane shares. Two thin
+71:8. Never start a shell command with `cd`, and never run a search wh
