@@ -1,0 +1,28 @@
+########## Case E2: scout with a ready-looking note
+--- parent channel after: a scout ready-looking note
+done [key=child-outcome-scout-done-40d55893]: child scout done: PR https://github.com/owner/repo/pull/7 checks green mode=no-mistakes yolo=off
+--- relay forge invocations: 0
+
+########## Case G2: config/pr-register-scan; status log named the recorded pr=, terminal ready line names another GitHub PR
+record: pr=https://example.test/owner/repo/pull/1 pr_head=43a1ce58e249a400366d2266a8a90b342e6fee61 
+--- parent channel after: a scan replacement pull request (record pr never pairs with the relayed pr)
+done [key=child-outcome-child-done-f0aa516a]: child child done: reported a pull request; this relays the child's own report and is not a readiness claim pr=https://github.com/owner/repo/pull/22 mode=no-mistakes yolo=off
+--- relay forge invocations: 0
+
+########## Case H: config/pr-register-scan; status log never named the recorded pr=, terminal ready line names another GitHub PR
+record: pr=https://example.test/owner/repo/pull/1 pr_head=3d85b33d765a091850ca418d12fedbf8d1b6e69b 
+--- parent channel after: a ready line naming a PR the status log never named
+done [key=child-outcome-child-done-fed020ba]: child child done: reported a pull request; this relays the child's own report and is not a readiness claim pr=https://example.test/owner/repo/pull/1 pr_head=3d85b33d765a091850ca418d12fedbf8d1b6e69b mode=no-mistakes yolo=off
+--- relay forge invocations: 0
+
+########## Case I: failed child line stays its own note (guard is done-only)
+--- parent channel after: a failed line
+failed [key=child-outcome-child-failed-4d7e46c7]: child child failed: build broke pr=https://example.test/owner/repo/pull/1 pr_head=dfeca986a803cc6f8df20a9cf50356ceeb3a28f7 mode=no-mistakes yolo=off
+--- relay forge invocations: 0
+
+########## Case J: exact scrape shape with no recorded pr= (documented link source)
+--- parent channel after: exact ready shape with no recorded pr=
+done [key=child-outcome-child-done-50679522]: child child done: reported a pull request; this relays the child's own report and is not a readiness claim pr=https://github.com/owner/repo/pull/7 mode=no-mistakes yolo=off
+--- relay forge invocations: 0
+
+########## done

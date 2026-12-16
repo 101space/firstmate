@@ -1,0 +1,39 @@
+########## Case A: ship done: with a GitHub ready note; record holds pr= and pr_head=
+record: pr=https://example.test/owner/repo/pull/1 pr_head=5de5e5d9b4a827e212d6a5e88a09bbbf25769f5c 
+--- parent channel after: a GitHub ready note with a matching record pr
+done [key=child-outcome-child-done-763a47f8]: child child done: reported a pull request; this relays the child's own report and is not a readiness claim pr=https://example.test/owner/repo/pull/1 pr_head=5de5e5d9b4a827e212d6a5e88a09bbbf25769f5c mode=no-mistakes yolo=off
+--- forge invocations made by the relay: 0
+
+########## Case B: same, ready URL wrapped in punctuation
+--- parent channel after: a punctuated GitHub ready note
+done [key=child-outcome-child-done-0a5a0f71]: child child done: reported a pull request; this relays the child's own report and is not a readiness claim pr=https://example.test/owner/repo/pull/1 pr_head=d0abfc175cb9cfc4022dd3f5bd3a9ed677c719d0 mode=no-mistakes yolo=off
+--- forge invocations made by the relay: 0
+
+########## Case C: another forge ready note (GitLab) must stay the child's own sentence
+--- parent channel after: a GitLab ready note
+done [key=child-outcome-child-done-961d268c]: child child done: PR https://gitlab.example/group/sub/project/-/merge_requests/8 checks green pr=https://example.test/owner/repo/pull/1 pr_head=a47810d77484c4e31ba78b6fe1eb7eefafca6389 mode=no-mistakes yolo=off
+--- forge invocations made by the relay: 0
+
+########## Case D: outcome note (not readiness) must stay the child's own sentence
+--- parent channel after: an outcome note
+done [key=child-outcome-child-done-511a6a97]: child child done: cleanup finished pr=https://example.test/owner/repo/pull/1 pr_head=d2c09a22a9066898ebafe90866a76cf0f143b174 mode=no-mistakes yolo=off
+--- forge invocations made by the relay: 0
+
+########## Case E: scout with a ready-looking note must not become a readiness relay
+--- parent channel after: a scout ready-looking note
+done [key=child-outcome-scout-done-5a9a0f25]: child scout done: reported a pull request; this relays the child's own report and is not a readiness claim pr=https://example.test/owner/repo/pull/1 pr_head=8ac18fb9725ecf86310ebfe884c71e0c88520ac4 mode=no-mistakes yolo=off
+--- forge invocations made by the relay: 0
+
+########## Case F: record holds no pr= (first delivery before registration)
+record: 0 pr/pr_head lines
+--- parent channel after: a record with no pr=
+done [key=child-outcome-child-done-3640ced1]: child child done: reported a pull request; this relays the child's own report and is not a readiness claim mode=no-mistakes yolo=off
+--- forge invocations made by the relay: 0
+
+########## Case G: config/pr-register-scan replaces the recorded pr= with the ready line PR
+record: pr=https://example.test/owner/repo/pull/1 pr_head=7b284259ef198d55f7864437c0842244959b04a1 
+--- parent channel after: a scan replacement pull request
+done [key=child-outcome-child-done-87dfed96]: child child done: reported a pull request; this relays the child's own report and is not a readiness claim pr=https://example.test/owner/repo/pull/1 pr_head=7b284259ef198d55f7864437c0842244959b04a1 mode=no-mistakes yolo=off
+--- forge invocations made by the relay: 0
+
+########## done
