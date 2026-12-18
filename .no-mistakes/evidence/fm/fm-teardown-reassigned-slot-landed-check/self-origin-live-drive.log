@@ -1,0 +1,28 @@
+# Live drive of the real bin/fm-teardown.sh CLI against throwaway git fixtures.
+# HEAD: c9b158bf6e69ee62128cb1bf529eeb9c4fa0b954 (fix applied)
+# command: FM_REPO_ROOT={run-worktree} bash self-origin-live-drive.sh
+
+== issue 8670 live drive: self-referencing origin never proves landed ==
+ok - plain path origin: unmerged work held only by the project's own origin is REFUSED (local-only worktree /tmp/fm-8670-drive.5VFvEe/refuse-path/wt has work not yet merged into main and not on any remote outside the project itself.)
+ok - file:// origin: unmerged work held only by the project's own origin is REFUSED (local-only worktree /tmp/fm-8670-drive.5VFvEe/refuse-file/wt has work not yet merged into main and not on any remote outside the project itself.)
+ok - file://localhost origin: unmerged work held only by the project's own origin is REFUSED (local-only worktree /tmp/fm-8670-drive.5VFvEe/refuse-file_localhost/wt has work not yet merged into main and not on any remote outside the project itself.)
+ok - percent-encoded path origin: unmerged work held only by the project's own origin is REFUSED (local-only worktree /tmp/fm-8670-drive.5VFvEe/refuse-file_encoded/wt has work not yet merged into main and not on any remote outside the project itself.)
+ok - percent-encoded separator origin: unmerged work held only by the project's own origin is REFUSED (local-only worktree /tmp/fm-8670-drive.5VFvEe/refuse-file_encoded_sep/wt has work not yet merged into main and not on any remote outside the project itself.)
+ok - file:// with ignored authority: unmerged work held only by the project's own origin is REFUSED (local-only worktree /tmp/fm-8670-drive.5VFvEe/refuse-file_authority/wt has work not yet merged into main and not on any remote outside the project itself.)
+ok - plain local path containing a colon: unmerged work held only by the project's own origin is REFUSED (local-only worktree /tmp/fm-8670-drive.5VFvEe/refuse-colon_path/wt has work not yet merged into main and not on any remote outside the project itself.)
+ok - home-relative ~/origin: unmerged work held only by the project's own origin is REFUSED (local-only worktree /tmp/fm-8670-drive.5VFvEe/refuse-home/wt has work not yet merged into main and not on any remote outside the project itself.)
+ok - insteadOf alias resolving to ~/origin: unmerged work held only by the project's own origin is REFUSED (local-only worktree /tmp/fm-8670-drive.5VFvEe/refuse-alias_home/wt has work not yet merged into main and not on any remote outside the project itself.)
+ok - refresh: plain path origin: work only on the project's own copy is REFUSED without a fetch
+ok - refresh: plain path origin: the self origin was never fetched
+ok - refresh: file://localhost origin: work only on the project's own copy is REFUSED without a fetch
+ok - refresh: file://localhost origin: the self origin was never fetched
+ok - refresh: home-relative origin: work only on the project's own copy is REFUSED without a fetch
+ok - refresh: home-relative origin: the self origin was never fetched
+ok - refresh: insteadOf alias origin: work only on the project's own copy is REFUSED without a fetch
+ok - refresh: insteadOf alias origin: the self origin was never fetched
+ok - a distinct local bare remote still proves the work landed (teardown exits 0)
+ok - work merged into local main still closes even with a self-referencing origin
+
+== summary: 19 passed, 0 failed ==
+
+EXIT=0

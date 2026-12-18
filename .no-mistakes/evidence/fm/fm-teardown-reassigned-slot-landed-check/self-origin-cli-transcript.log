@@ -1,0 +1,44 @@
+=== issue 8670 live CLI transcript (fix HEAD c9b158bf) ===
+
+-- project is local-only: origin points at the project itself
+$ git -C project remote get-url origin
+/tmp/fm-raw.JAx8gk/project
+
+-- the finished task branch is pushed to that origin and shows as origin/fm/task-x1
+$ git -C wt show-ref | grep -E "fm/task-x1"
+a2a2841410db7a5cf716d071b47c0ad6e7c74af5 refs/heads/fm/task-x1
+a2a2841410db7a5cf716d071b47c0ad6e7c74af5 refs/remotes/origin/fm/task-x1
+
+-- that tracking ref alone makes plain `git log HEAD --remotes` look empty:
+$ git -C wt log --oneline HEAD --not --remotes
+(nothing outstanding)
+
+-- the real teardown CLI:
+$ bin/fm-teardown.sh task-x1
+  ●━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+  ●  WATCHER DOWN - SUPERVISION IS OFF
+  ●  1 task(s) in flight, but no live watcher process holds this home lock (last beat: 0s ago).
+  ●  Trust the emitted supervision protocol for this harness; do not use shell & for watcher repair.
+  ●  This is a supervision warning only; the guarded operation WILL still run.
+  ●  repair a missing or failed watcher cycle with the Pi tool fm_watch_arm_pi, or restart Pi with -e {run-worktree}/.pi/extensions/fm-primary-turnend-guard.ts -e {run-worktree}/.pi/extensions/fm-primary-pi-watch.ts if the extensions are not loaded.
+  ●━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+  REFUSED: local-only worktree /tmp/fm-raw.JAx8gk/wt has work not yet merged into main and not on any remote outside the project itself.
+  commits not yet on main:
+  a2a2841 finished but unmerged task work
+  Merge the branch into local main first (bin/fm-merge-local.sh after the captain approves), or push to a fork/remote, or get the captain's explicit OK to discard, then --force.
+  exit=1
+
+-- state after the refusal: record and branch still present
+$ ls state/
+  task-x1.meta
+$ git -C wt show-ref | grep "refs/heads/fm/task-x1"
+  a2a2841410db7a5cf716d071b47c0ad6e7c74af5 refs/heads/fm/task-x1
+
+-- and the merge into local main still lets teardown finish:
+$ bin/fm-teardown.sh task-x1   # after git -C project update-ref refs/heads/main <task head>
+  exit=0
+
+-- state after the landed teardown: record closed
+$ ls state/
+  home-summary.json
+  terminal-outcomes

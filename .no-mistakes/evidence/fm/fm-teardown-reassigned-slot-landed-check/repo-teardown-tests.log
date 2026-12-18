@@ -1,0 +1,24 @@
+# Repo suite: new self-origin tests plus neighbouring landed/refresh tests
+# command: bash /tmp/fm-suite.qTimus/suite2.sh
+# worktree: {run-worktree}
+# HEAD: c9b158bf6e69ee62128cb1bf529eeb9c4fa0b954
+
+ok - teardown leaves opencode's busy plugin in the returned pool worktree as on main
+ok - unmerged work held only by the project's own origin is refused, and that origin is never fetched
+ok - self-origin work merged into the default branch still closes
+ok - a distinct local bare remote still counts as landed
+ok - local-only worktree with HEAD on a fork remote is torn down and the home summary is refreshed
+ok - local-only worktree with truly unpushed work is refused (safety preserved)
+ok - local-only worktree with work merged into local main is torn down (no regression)
+ok - local-only landed check reads the recorded base branch, not the clone's default-branch record
+ok - local-only worktree with unpushed work is torn down under --force (escape hatch)
+ok - no-mistakes worktree with HEAD on origin is torn down (no regression)
+ok - no-mistakes worktree with genuinely unlanded work is refused (safety preserved)
+ok - branch pushed only to the no-mistakes mirror is refused as unlanded
+ok - work landed on another origin branch from another clone is proven after a refresh
+ok - commits held only by the no-mistakes gate are not refreshed into landed
+ok - the refresh keeps a dropped branch's tracking ref even with fetch.prune set
+ok - work the tracking refs already show adds no network call
+FM_TEST_COMPLETE
+
+EXIT=0
