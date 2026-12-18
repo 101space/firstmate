@@ -1,0 +1,11 @@
+=== new tests against the PRE-FIX product (base commit /tmp/fm8670-baseline) ===
+--- test_self_origin_pushed_work_is_refused
+    not ok - self-origin-path: unmerged work only on the project's own copy should be refused: expected exit 1, got 0
+    => FAILS on the pre-fix product (the regression this test pins)
+--- test_self_origin_merged_work_still_closes
+    ok - self-origin work merged into the default branch still closes
+    => passes on the pre-fix product
+--- test_distinct_local_remote_still_counts_as_landed
+    ok - a distinct local bare remote still counts as landed
+    => passes on the pre-fix product
+=== pre-fix direction check done ===

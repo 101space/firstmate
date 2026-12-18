@@ -1,0 +1,161 @@
+=== issue 8670 landed-check driver: build=before repo=/tmp/fm8670-baseline ===
+NOTE: the pre-fix tree is expected to ALLOW every self-origin case (that is issue 8670);
+      the post-fix tree is expected to REFUSE them and still ALLOW merged work and a distinct remote.
+tracking refs holding the work before teardown: 0
+--- [before] self-origin plain path, unmerged
+origin url: /tmp/fm-teardown-tests.3DTwdA/drive-before-self-path/project
+teardown exit: 0
+REFUSED lines: 0
+record state/task-x1.meta present: no
+worktree present: yes
+worktree HEAD unchanged: yes
+stderr:
+  ●━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+  ●  WATCHER DOWN - SUPERVISION IS OFF
+  ●  1 task(s) in flight, but no live watcher process holds this home lock (last beat: 1s ago).
+  ●  Trust the emitted supervision protocol for this harness; do not use shell & for watcher repair.
+  ●  This is a supervision warning only; the guarded operation WILL still run.
+  ●  repair a missing or failed watcher cycle with the Pi tool fm_watch_arm_pi, or restart Pi with -e /tmp/fm8670-baseline/.pi/extensions/fm-primary-turnend-guard.ts -e /tmp/fm8670-baseline/.pi/extensions/fm-primary-pi-watch.ts if the extensions are not loaded.
+  ●━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+  warning: lsof is unavailable; cannot resolve the tmux pane process group for task-x1
+result: FAIL (refuse expected)
+origin/fm/task-x1 tracking ref after teardown: present
+--- [before] self-origin file:// URL, unmerged
+origin url: file:///tmp/fm-teardown-tests.3DTwdA/drive-before-self-fileurl/project
+teardown exit: 0
+REFUSED lines: 0
+record state/task-x1.meta present: no
+worktree present: yes
+worktree HEAD unchanged: yes
+stderr:
+  ●━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+  ●  WATCHER DOWN - SUPERVISION IS OFF
+  ●  1 task(s) in flight, but no live watcher process holds this home lock (last beat: 0s ago).
+  ●  Trust the emitted supervision protocol for this harness; do not use shell & for watcher repair.
+  ●  This is a supervision warning only; the guarded operation WILL still run.
+  ●  repair a missing or failed watcher cycle with the Pi tool fm_watch_arm_pi, or restart Pi with -e /tmp/fm8670-baseline/.pi/extensions/fm-primary-turnend-guard.ts -e /tmp/fm8670-baseline/.pi/extensions/fm-primary-pi-watch.ts if the extensions are not loaded.
+  ●━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+  warning: lsof is unavailable; cannot resolve the tmux pane process group for task-x1
+result: FAIL (refuse expected)
+--- [before] self-origin, push visible only to a refresh
+origin url: /tmp/fm-teardown-tests.3DTwdA/drive-before-self-refresh/project
+teardown exit: 0
+REFUSED lines: 0
+record state/task-x1.meta present: no
+worktree present: yes
+worktree HEAD unchanged: yes
+stderr:
+  ●━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+  ●  WATCHER DOWN - SUPERVISION IS OFF
+  ●  1 task(s) in flight, but no live watcher process holds this home lock (last beat: 0s ago).
+  ●  Trust the emitted supervision protocol for this harness; do not use shell & for watcher repair.
+  ●  This is a supervision warning only; the guarded operation WILL still run.
+  ●  repair a missing or failed watcher cycle with the Pi tool fm_watch_arm_pi, or restart Pi with -e /tmp/fm8670-baseline/.pi/extensions/fm-primary-turnend-guard.ts -e /tmp/fm8670-baseline/.pi/extensions/fm-primary-pi-watch.ts if the extensions are not loaded.
+  ●━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+  warning: lsof is unavailable; cannot resolve the tmux pane process group for task-x1
+fetch log: -C /tmp/fm-teardown-tests.3DTwdA/drive-before-self-refresh/wt fetch --quiet --no-prune --no-tags --no-recurse-submodules origin +refs/heads/*:refs/remotes/origin/*;
+result: FAIL (refuse expected)
+origin/fm/task-x1 created by refresh: yes
+--- [before] self-origin, merged into local main
+origin url: /tmp/fm-teardown-tests.3DTwdA/drive-before-self-merged/project
+teardown exit: 0
+REFUSED lines: 0
+record state/task-x1.meta present: no
+worktree present: yes
+worktree HEAD unchanged: yes
+stderr:
+  ●━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+  ●  WATCHER DOWN - SUPERVISION IS OFF
+  ●  1 task(s) in flight, but no live watcher process holds this home lock (last beat: 1s ago).
+  ●  Trust the emitted supervision protocol for this harness; do not use shell & for watcher repair.
+  ●  This is a supervision warning only; the guarded operation WILL still run.
+  ●  repair a missing or failed watcher cycle with the Pi tool fm_watch_arm_pi, or restart Pi with -e /tmp/fm8670-baseline/.pi/extensions/fm-primary-turnend-guard.ts -e /tmp/fm8670-baseline/.pi/extensions/fm-primary-pi-watch.ts if the extensions are not loaded.
+  ●━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+  warning: lsof is unavailable; cannot resolve the tmux pane process group for task-x1
+result: PASS (allow expected)
+--- [before] distinct local bare remote, unmerged
+origin url: /tmp/fm-teardown-tests.3DTwdA/drive-before-distinct-bare/origin.git
+teardown exit: 0
+REFUSED lines: 0
+record state/task-x1.meta present: no
+worktree present: yes
+worktree HEAD unchanged: yes
+stderr:
+  ●━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+  ●  WATCHER DOWN - SUPERVISION IS OFF
+  ●  1 task(s) in flight, but no live watcher process holds this home lock (last beat: 0s ago).
+  ●  Trust the emitted supervision protocol for this harness; do not use shell & for watcher repair.
+  ●  This is a supervision warning only; the guarded operation WILL still run.
+  ●  repair a missing or failed watcher cycle with the Pi tool fm_watch_arm_pi, or restart Pi with -e /tmp/fm8670-baseline/.pi/extensions/fm-primary-turnend-guard.ts -e /tmp/fm8670-baseline/.pi/extensions/fm-primary-pi-watch.ts if the extensions are not loaded.
+  ●━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+  warning: lsof is unavailable; cannot resolve the tmux pane process group for task-x1
+result: PASS (allow expected)
+--- [before] self-origin spelled as relative path, unmerged
+origin url: ../project
+teardown exit: 0
+REFUSED lines: 0
+record state/task-x1.meta present: no
+worktree present: yes
+worktree HEAD unchanged: yes
+stderr:
+  ●━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+  ●  WATCHER DOWN - SUPERVISION IS OFF
+  ●  1 task(s) in flight, but no live watcher process holds this home lock (last beat: 1s ago).
+  ●  Trust the emitted supervision protocol for this harness; do not use shell & for watcher repair.
+  ●  This is a supervision warning only; the guarded operation WILL still run.
+  ●  repair a missing or failed watcher cycle with the Pi tool fm_watch_arm_pi, or restart Pi with -e /tmp/fm8670-baseline/.pi/extensions/fm-primary-turnend-guard.ts -e /tmp/fm8670-baseline/.pi/extensions/fm-primary-pi-watch.ts if the extensions are not loaded.
+  ●━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+  warning: lsof is unavailable; cannot resolve the tmux pane process group for task-x1
+result: FAIL (refuse expected)
+--- [before] self-origin spelled as symlink path, unmerged
+origin url: /tmp/fm-teardown-tests.3DTwdA/drive-before-self-symlink/link
+teardown exit: 0
+REFUSED lines: 0
+record state/task-x1.meta present: no
+worktree present: yes
+worktree HEAD unchanged: yes
+stderr:
+  ●━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+  ●  WATCHER DOWN - SUPERVISION IS OFF
+  ●  1 task(s) in flight, but no live watcher process holds this home lock (last beat: 0s ago).
+  ●  Trust the emitted supervision protocol for this harness; do not use shell & for watcher repair.
+  ●  This is a supervision warning only; the guarded operation WILL still run.
+  ●  repair a missing or failed watcher cycle with the Pi tool fm_watch_arm_pi, or restart Pi with -e /tmp/fm8670-baseline/.pi/extensions/fm-primary-turnend-guard.ts -e /tmp/fm8670-baseline/.pi/extensions/fm-primary-pi-watch.ts if the extensions are not loaded.
+  ●━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+  warning: lsof is unavailable; cannot resolve the tmux pane process group for task-x1
+result: FAIL (refuse expected)
+--- [before] self-origin spelled as worktree path, unmerged
+origin url: /tmp/fm-teardown-tests.3DTwdA/drive-before-self-worktree/otherwt
+teardown exit: 0
+REFUSED lines: 0
+record state/task-x1.meta present: no
+worktree present: yes
+worktree HEAD unchanged: yes
+stderr:
+  ●━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+  ●  WATCHER DOWN - SUPERVISION IS OFF
+  ●  1 task(s) in flight, but no live watcher process holds this home lock (last beat: 0s ago).
+  ●  Trust the emitted supervision protocol for this harness; do not use shell & for watcher repair.
+  ●  This is a supervision warning only; the guarded operation WILL still run.
+  ●  repair a missing or failed watcher cycle with the Pi tool fm_watch_arm_pi, or restart Pi with -e /tmp/fm8670-baseline/.pi/extensions/fm-primary-turnend-guard.ts -e /tmp/fm8670-baseline/.pi/extensions/fm-primary-pi-watch.ts if the extensions are not loaded.
+  ●━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+  warning: lsof is unavailable; cannot resolve the tmux pane process group for task-x1
+result: FAIL (refuse expected)
+--- [before] self-origin plus a fork holding the work
+origin url: /tmp/fm-teardown-tests.3DTwdA/drive-before-self-plus-fork/project
+teardown exit: 0
+REFUSED lines: 0
+record state/task-x1.meta present: no
+worktree present: yes
+worktree HEAD unchanged: yes
+stderr:
+  ●━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+  ●  WATCHER DOWN - SUPERVISION IS OFF
+  ●  1 task(s) in flight, but no live watcher process holds this home lock (last beat: 0s ago).
+  ●  Trust the emitted supervision protocol for this harness; do not use shell & for watcher repair.
+  ●  This is a supervision warning only; the guarded operation WILL still run.
+  ●  repair a missing or failed watcher cycle with the Pi tool fm_watch_arm_pi, or restart Pi with -e /tmp/fm8670-baseline/.pi/extensions/fm-primary-turnend-guard.ts -e /tmp/fm8670-baseline/.pi/extensions/fm-primary-pi-watch.ts if the extensions are not loaded.
+  ●━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+  warning: lsof is unavailable; cannot resolve the tmux pane process group for task-x1
+result: PASS (allow expected)
+=== driver done: build=before ===

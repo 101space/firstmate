@@ -1,0 +1,22 @@
+=== suite tests from after tree ===
+--- test_self_origin_pushed_work_is_refused
+ok - unmerged work held only by the project's own origin is refused, and that origin is never fetched
+--- test_self_origin_merged_work_still_closes
+ok - self-origin work merged into the default branch still closes
+--- test_distinct_local_remote_still_counts_as_landed
+ok - a distinct local bare remote still counts as landed
+--- test_local_only_fork_remote_allows
+ok - local-only worktree with HEAD on a fork remote is torn down and the home summary is refreshed
+--- test_local_only_merged_to_local_main_allows
+ok - local-only worktree with work merged into local main is torn down (no regression)
+--- test_gate_remote_is_not_refreshed_into_landed
+ok - commits held only by the no-mistakes gate are not refreshed into landed
+--- test_local_only_truly_unpushed_refuses
+ok - local-only worktree with truly unpushed work is refused (safety preserved)
+--- test_squash_merged_branch_deleted_allows
+ok - squash-merged + deleted-branch worktree (PR merged) is torn down (the fix)
+--- test_merged_pr_patch_matching_preserves_indentation
+ok - merged PR patch matching preserves indentation, allows exact replays, and refuses unsupported Git
+--- test_landed_on_other_origin_branch_with_stale_refs_allows
+ok - work landed on another origin branch from another clone is proven after a refresh
+=== suite tests failed: 0 ===

@@ -1,0 +1,178 @@
+=== issue 8670 landed-check driver: build=after repo={run-worktree} ===
+NOTE: the pre-fix tree is expected to ALLOW every self-origin case (that is issue 8670);
+      the post-fix tree is expected to REFUSE them and still ALLOW merged work and a distinct remote.
+tracking refs holding the work before teardown: 0
+--- [after] self-origin plain path, unmerged
+origin url: /tmp/fm-teardown-tests.lCujkL/drive-after-self-path/project
+teardown exit: 1
+REFUSED lines: 1
+record state/task-x1.meta present: yes
+worktree present: yes
+worktree HEAD unchanged: yes
+stderr:
+  ●━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+  ●  WATCHER DOWN - SUPERVISION IS OFF
+  ●  1 task(s) in flight, but no live watcher process holds this home lock (last beat: 0s ago).
+  ●  Trust the emitted supervision protocol for this harness; do not use shell & for watcher repair.
+  ●  This is a supervision warning only; the guarded operation WILL still run.
+  ●  repair a missing or failed watcher cycle with the Pi tool fm_watch_arm_pi, or restart Pi with -e {run-worktree}/.pi/extensions/fm-primary-turnend-guard.ts -e {run-worktree}/.pi/extensions/fm-primary-pi-watch.ts if the extensions are not loaded.
+  ●━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+  REFUSED: local-only worktree /tmp/fm-teardown-tests.lCujkL/drive-after-self-path/wt has work not yet merged into main and not on any remote outside the project itself.
+  commits not yet on main:
+  b6dffed unmerged work pushed to the project itself
+  Merge the branch into local main first (bin/fm-merge-local.sh after the captain approves), or push to a fork/remote, or get the captain's explicit OK to discard, then --force.
+result: PASS (refuse expected)
+origin/fm/task-x1 tracking ref after teardown: present
+--- [after] self-origin file:// URL, unmerged
+origin url: file:///tmp/fm-teardown-tests.lCujkL/drive-after-self-fileurl/project
+teardown exit: 1
+REFUSED lines: 1
+record state/task-x1.meta present: yes
+worktree present: yes
+worktree HEAD unchanged: yes
+stderr:
+  ●━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+  ●  WATCHER DOWN - SUPERVISION IS OFF
+  ●  1 task(s) in flight, but no live watcher process holds this home lock (last beat: 0s ago).
+  ●  Trust the emitted supervision protocol for this harness; do not use shell & for watcher repair.
+  ●  This is a supervision warning only; the guarded operation WILL still run.
+  ●  repair a missing or failed watcher cycle with the Pi tool fm_watch_arm_pi, or restart Pi with -e {run-worktree}/.pi/extensions/fm-primary-turnend-guard.ts -e {run-worktree}/.pi/extensions/fm-primary-pi-watch.ts if the extensions are not loaded.
+  ●━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+  REFUSED: local-only worktree /tmp/fm-teardown-tests.lCujkL/drive-after-self-fileurl/wt has work not yet merged into main and not on any remote outside the project itself.
+  commits not yet on main:
+  0829282 unmerged work pushed to file:// self
+  Merge the branch into local main first (bin/fm-merge-local.sh after the captain approves), or push to a fork/remote, or get the captain's explicit OK to discard, then --force.
+result: PASS (refuse expected)
+--- [after] self-origin, push visible only to a refresh
+origin url: /tmp/fm-teardown-tests.lCujkL/drive-after-self-refresh/project
+teardown exit: 1
+REFUSED lines: 1
+record state/task-x1.meta present: yes
+worktree present: yes
+worktree HEAD unchanged: yes
+stderr:
+  ●━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+  ●  WATCHER DOWN - SUPERVISION IS OFF
+  ●  1 task(s) in flight, but no live watcher process holds this home lock (last beat: 0s ago).
+  ●  Trust the emitted supervision protocol for this harness; do not use shell & for watcher repair.
+  ●  This is a supervision warning only; the guarded operation WILL still run.
+  ●  repair a missing or failed watcher cycle with the Pi tool fm_watch_arm_pi, or restart Pi with -e {run-worktree}/.pi/extensions/fm-primary-turnend-guard.ts -e {run-worktree}/.pi/extensions/fm-primary-pi-watch.ts if the extensions are not loaded.
+  ●━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+  REFUSED: local-only worktree /tmp/fm-teardown-tests.lCujkL/drive-after-self-refresh/wt has work not yet merged into main and not on any remote outside the project itself.
+  commits not yet on main:
+  567ad47 work pushed from another copy
+  Merge the branch into local main first (bin/fm-merge-local.sh after the captain approves), or push to a fork/remote, or get the captain's explicit OK to discard, then --force.
+result: PASS (refuse expected)
+origin/fm/task-x1 created by refresh: no
+--- [after] self-origin, merged into local main
+origin url: /tmp/fm-teardown-tests.lCujkL/drive-after-self-merged/project
+teardown exit: 0
+REFUSED lines: 0
+record state/task-x1.meta present: no
+worktree present: yes
+worktree HEAD unchanged: yes
+stderr:
+  ●━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+  ●  WATCHER DOWN - SUPERVISION IS OFF
+  ●  1 task(s) in flight, but no live watcher process holds this home lock (last beat: 1s ago).
+  ●  Trust the emitted supervision protocol for this harness; do not use shell & for watcher repair.
+  ●  This is a supervision warning only; the guarded operation WILL still run.
+  ●  repair a missing or failed watcher cycle with the Pi tool fm_watch_arm_pi, or restart Pi with -e {run-worktree}/.pi/extensions/fm-primary-turnend-guard.ts -e {run-worktree}/.pi/extensions/fm-primary-pi-watch.ts if the extensions are not loaded.
+  ●━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+  warning: lsof is unavailable; cannot resolve the tmux pane process group for task-x1
+result: PASS (allow expected)
+--- [after] distinct local bare remote, unmerged
+origin url: /tmp/fm-teardown-tests.lCujkL/drive-after-distinct-bare/origin.git
+teardown exit: 0
+REFUSED lines: 0
+record state/task-x1.meta present: no
+worktree present: yes
+worktree HEAD unchanged: yes
+stderr:
+  ●━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+  ●  WATCHER DOWN - SUPERVISION IS OFF
+  ●  1 task(s) in flight, but no live watcher process holds this home lock (last beat: 0s ago).
+  ●  Trust the emitted supervision protocol for this harness; do not use shell & for watcher repair.
+  ●  This is a supervision warning only; the guarded operation WILL still run.
+  ●  repair a missing or failed watcher cycle with the Pi tool fm_watch_arm_pi, or restart Pi with -e {run-worktree}/.pi/extensions/fm-primary-turnend-guard.ts -e {run-worktree}/.pi/extensions/fm-primary-pi-watch.ts if the extensions are not loaded.
+  ●━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+  warning: lsof is unavailable; cannot resolve the tmux pane process group for task-x1
+result: PASS (allow expected)
+--- [after] self-origin spelled as relative path, unmerged
+origin url: ../project
+teardown exit: 1
+REFUSED lines: 1
+record state/task-x1.meta present: yes
+worktree present: yes
+worktree HEAD unchanged: yes
+stderr:
+  ●━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+  ●  WATCHER DOWN - SUPERVISION IS OFF
+  ●  1 task(s) in flight, but no live watcher process holds this home lock (last beat: 1s ago).
+  ●  Trust the emitted supervision protocol for this harness; do not use shell & for watcher repair.
+  ●  This is a supervision warning only; the guarded operation WILL still run.
+  ●  repair a missing or failed watcher cycle with the Pi tool fm_watch_arm_pi, or restart Pi with -e {run-worktree}/.pi/extensions/fm-primary-turnend-guard.ts -e {run-worktree}/.pi/extensions/fm-primary-pi-watch.ts if the extensions are not loaded.
+  ●━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+  REFUSED: local-only worktree /tmp/fm-teardown-tests.lCujkL/drive-after-self-relative/wt has work not yet merged into main and not on any remote outside the project itself.
+  commits not yet on main:
+  8d2e95e unmerged work via relative spelling
+  Merge the branch into local main first (bin/fm-merge-local.sh after the captain approves), or push to a fork/remote, or get the captain's explicit OK to discard, then --force.
+result: PASS (refuse expected)
+--- [after] self-origin spelled as symlink path, unmerged
+origin url: /tmp/fm-teardown-tests.lCujkL/drive-after-self-symlink/link
+teardown exit: 1
+REFUSED lines: 1
+record state/task-x1.meta present: yes
+worktree present: yes
+worktree HEAD unchanged: yes
+stderr:
+  ●━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+  ●  WATCHER DOWN - SUPERVISION IS OFF
+  ●  1 task(s) in flight, but no live watcher process holds this home lock (last beat: 1s ago).
+  ●  Trust the emitted supervision protocol for this harness; do not use shell & for watcher repair.
+  ●  This is a supervision warning only; the guarded operation WILL still run.
+  ●  repair a missing or failed watcher cycle with the Pi tool fm_watch_arm_pi, or restart Pi with -e {run-worktree}/.pi/extensions/fm-primary-turnend-guard.ts -e {run-worktree}/.pi/extensions/fm-primary-pi-watch.ts if the extensions are not loaded.
+  ●━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+  REFUSED: local-only worktree /tmp/fm-teardown-tests.lCujkL/drive-after-self-symlink/wt has work not yet merged into main and not on any remote outside the project itself.
+  commits not yet on main:
+  b6f8de6 unmerged work via symlink spelling
+  Merge the branch into local main first (bin/fm-merge-local.sh after the captain approves), or push to a fork/remote, or get the captain's explicit OK to discard, then --force.
+result: PASS (refuse expected)
+--- [after] self-origin spelled as worktree path, unmerged
+origin url: /tmp/fm-teardown-tests.lCujkL/drive-after-self-worktree/otherwt
+teardown exit: 1
+REFUSED lines: 1
+record state/task-x1.meta present: yes
+worktree present: yes
+worktree HEAD unchanged: yes
+stderr:
+  ●━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+  ●  WATCHER DOWN - SUPERVISION IS OFF
+  ●  1 task(s) in flight, but no live watcher process holds this home lock (last beat: 1s ago).
+  ●  Trust the emitted supervision protocol for this harness; do not use shell & for watcher repair.
+  ●  This is a supervision warning only; the guarded operation WILL still run.
+  ●  repair a missing or failed watcher cycle with the Pi tool fm_watch_arm_pi, or restart Pi with -e {run-worktree}/.pi/extensions/fm-primary-turnend-guard.ts -e {run-worktree}/.pi/extensions/fm-primary-pi-watch.ts if the extensions are not loaded.
+  ●━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+  REFUSED: local-only worktree /tmp/fm-teardown-tests.lCujkL/drive-after-self-worktree/wt has work not yet merged into main and not on any remote outside the project itself.
+  commits not yet on main:
+  d809dab unmerged work via worktree spelling
+  Merge the branch into local main first (bin/fm-merge-local.sh after the captain approves), or push to a fork/remote, or get the captain's explicit OK to discard, then --force.
+result: PASS (refuse expected)
+--- [after] self-origin plus a fork holding the work
+origin url: /tmp/fm-teardown-tests.lCujkL/drive-after-self-plus-fork/project
+teardown exit: 0
+REFUSED lines: 0
+record state/task-x1.meta present: no
+worktree present: yes
+worktree HEAD unchanged: yes
+stderr:
+  ●━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+  ●  WATCHER DOWN - SUPERVISION IS OFF
+  ●  1 task(s) in flight, but no live watcher process holds this home lock (last beat: 1s ago).
+  ●  Trust the emitted supervision protocol for this harness; do not use shell & for watcher repair.
+  ●  This is a supervision warning only; the guarded operation WILL still run.
+  ●  repair a missing or failed watcher cycle with the Pi tool fm_watch_arm_pi, or restart Pi with -e {run-worktree}/.pi/extensions/fm-primary-turnend-guard.ts -e {run-worktree}/.pi/extensions/fm-primary-pi-watch.ts if the extensions are not loaded.
+  ●━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+  warning: lsof is unavailable; cannot resolve the tmux pane process group for task-x1
+result: PASS (allow expected)
+=== driver done: build=after ===
